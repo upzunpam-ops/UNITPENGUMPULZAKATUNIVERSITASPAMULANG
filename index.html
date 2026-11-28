@@ -203,6 +203,15 @@
           <button type="button" id="nav-struktural" data-tab="struktural" onclick="switchTab('struktural')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100 text-left transition">
             <span>🏛️</span><span>Struktural & Profil UPZ</span>
           </button>
+          <button type="button" id="nav-hafalan" data-tab="hafalan" onclick="switchTab('hafalan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100 text-left transition">
+            <span>📖</span><span>Setoran Hafalan</span>
+          </button>
+          <button type="button" id="nav-bisyaroh" data-tab="bisyaroh" onclick="switchTab('bisyaroh')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100 text-left transition">
+            <span>💰</span><span>Bisyaroh Jum'at Berkah</span>
+          </button>
+          <button type="button" id="nav-bisyaroh-kelompok" data-tab="bisyaroh-kelompok" onclick="switchTab('bisyaroh-kelompok')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100 text-left transition">
+            <span>🤝</span><span>Bisyaroh Kelompok (10%)</span>
+          </button>
           <button type="button" id="nav-profil" data-tab="profil" onclick="switchTab('profil')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-slate-100 text-left transition">
             <span>👤</span><span>Profil</span>
           </button>
@@ -271,7 +280,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h4 class="text-base font-extrabold text-slate-900">Kehadiran Saya</h4>
-                <p class="text-xs text-slate-500">Rekapitulasi Hadir, Sakit, Izin, Alpa & Persentase Kehadiran</p>
+                <p class="text-xs text-slate-500">Rekapitulasi Hadir, Terlambat, Sakit, Izin, Alpa & Persentase Kehadiran</p>
               </div>
               <div class="flex items-center gap-2">
                 <span id="user-att-rate" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-700 border border-teal-200">0% Hadir</span>
@@ -280,7 +289,7 @@
                 </button>
               </div>
             </div>
-            <div id="user-att-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+            <div id="user-att-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -324,7 +333,7 @@
             <h4 class="text-base font-extrabold text-slate-900 mb-3">Tandai Tanggal / Tambah Kegiatan & Jadwal</h4>
             <form id="marker-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <input type="date" id="marker-date" required class="rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-              <select id="marker-campus" class="rounded-xl border border-slate-200 bg-indigo-50/40 px-3 py-2 text-sm font-semibold text-indigo-900">
+              <select id="marker-campus" onchange="populateMarkerOfficersOptions()" class="rounded-xl border border-slate-200 bg-indigo-50/40 px-3 py-2 text-sm font-semibold text-indigo-900">
                 <option value="pusat">Kampus 1 (Pamulang Pusat)</option>
                 <option value="serang">Kampus 2 (Pamulang Serang)</option>
                 <option value="all">Semua Kampus (Pusat & Serang)</option>
@@ -336,6 +345,26 @@
               </select>
               <input type="text" id="marker-label" required placeholder="Nama Kegiatan / Keterangan" class="rounded-xl border border-slate-200 px-3 py-2 text-sm" />
               <input type="text" id="marker-notes" placeholder="Catatan / keterangan tambahan (opsional)" class="rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+
+              <!-- Pilihan Petugas yang Bertugas -->
+              <div class="sm:col-span-2 lg:col-span-5 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold text-slate-800">👥 Siapa Saja yang Bertugas</span>
+                    <span id="marker-officers-count" class="ml-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 dipilih</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleSelectAllMarkerOfficers(true)" class="px-3 py-1 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">
+                      ✓ Pilih Semua yang Bertugas
+                    </button>
+                    <button type="button" onclick="toggleSelectAllMarkerOfficers(false)" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold transition">
+                      Reset Pilihan
+                    </button>
+                  </div>
+                </div>
+                <div id="marker-officers-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-1"></div>
+              </div>
+
               <div class="sm:col-span-2 lg:col-span-5 flex justify-end">
                 <button type="submit" class="rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold py-2.5 px-5 transition">
                   + Simpan ke Kalender
@@ -523,28 +552,80 @@
           <div class="glass-card rounded-3xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h4 class="text-base font-extrabold text-slate-900">Daftar Tagihan</h4>
-                <p class="text-xs text-slate-500">Menampilkan NIM, Prodi, pilihan/jenis tagihan, jumlah tagihan, total dibayar & sisa tagihan</p>
+                <h4 class="text-base font-extrabold text-slate-900">Daftar & Rekap Tagihan</h4>
+                <p class="text-xs text-slate-500">Menampilkan NIM, Prodi, pilihan/jenis tagihan, jumlah tagihan, total dibayar & sisa tagihan per kampus</p>
               </div>
-              <button type="button" onclick="downloadBillsPdf()" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
-                ⬇ Unduh PDF Tagihan
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-pdf-bills-pusat" onclick="downloadBillsPdf('pusat')" class="hidden py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">
+                  ⬇ PDF Tagihan Pusat
+                </button>
+                <button type="button" id="btn-pdf-bills-serang" onclick="downloadBillsPdf('serang')" class="hidden py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">
+                  ⬇ PDF Tagihan Serang
+                </button>
+                <button type="button" onclick="downloadBillsPdf()" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
+                  ⬇ Unduh PDF Tagihan
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Kampus Khusus Admin -->
+            <div id="admin-bills-campus-tabs" class="hidden flex-wrap items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+              <button type="button" id="bills-tab-all" onclick="setBillsCampusFilter('all')" class="px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition">
+                Semua Kampus (Pusat & Serang)
+              </button>
+              <button type="button" id="bills-tab-pusat" onclick="setBillsCampusFilter('pusat')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏛️ Tagihan Kampus Pamulang Pusat
+              </button>
+              <button type="button" id="bills-tab-serang" onclick="setBillsCampusFilter('serang')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏫 Tagihan Kampus Pamulang Serang
               </button>
             </div>
 
             <!-- Ringkasan Total Keseluruhan Tagihan -->
             <div id="bills-overview-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
 
-            <!-- Rekap Tagihan Per Nama User (Khusus Admin) -->
-            <div id="admin-bills-rekap-box" class="hidden mb-5 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h5 class="text-sm font-extrabold text-indigo-950">Rekap Tagihan per Nama User</h5>
-                  <p class="text-xs text-slate-600">Rincian jumlah tagihan, total keseluruhan, nominal sudah dibayarkan, dan sisa yang harus dibayar per user</p>
+            <!-- Tampilan Admin: Dipisah Kampus 1 (Pusat) & Kampus 2 (Serang) -->
+            <div id="admin-bills-separated-wrap" class="hidden space-y-6">
+              <!-- Blok 1: Kampus Pamulang Pusat -->
+              <div id="bills-section-pusat" class="rounded-3xl border border-indigo-200/80 border-l-4 border-l-indigo-700 bg-indigo-50/20 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Kampus 1</span>
+                    <h5 class="text-base font-extrabold text-indigo-950 mt-1">Tagihan & Rekap — Kampus Pamulang Pusat</h5>
+                  </div>
+                </div>
+                <div id="bills-overview-pusat" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <div class="space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Rekap Tagihan per Nama User — Kampus Pusat</div>
+                  <div id="admin-bills-rekap-pusat-table" class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80"></div>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-indigo-100">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Rincian Item Tagihan — Kampus Pusat</div>
+                  <div id="bills-list-pusat" class="space-y-3"></div>
                 </div>
               </div>
-              <div id="admin-bills-rekap-table" class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80"></div>
+
+              <!-- Blok 2: Kampus Pamulang Serang -->
+              <div id="bills-section-serang" class="rounded-3xl border border-teal-200/80 border-l-4 border-l-teal-600 bg-teal-50/20 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Kampus 2</span>
+                    <h5 class="text-base font-extrabold text-teal-950 mt-1">Tagihan & Rekap — Kampus Pamulang Serang</h5>
+                  </div>
+                </div>
+                <div id="bills-overview-serang" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <div class="space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Rekap Tagihan per Nama User — Kampus Serang</div>
+                  <div id="admin-bills-rekap-serang-table" class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80"></div>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-teal-100">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Rincian Item Tagihan — Kampus Serang</div>
+                  <div id="bills-list-serang" class="space-y-3"></div>
+                </div>
+              </div>
             </div>
 
+            <!-- Tampilan User / BPH -->
             <div id="bills-container" class="space-y-3"></div>
           </div>
         </section>
@@ -711,6 +792,307 @@
           </div>
         </section>
 
+        <!-- SETORAN HAFALAN AL-QUR'AN -->
+        <section id="panel-hafalan" class="hidden space-y-5">
+          <!-- Form Tambah Setoran Hafalan (Khusus Admin & BPH) -->
+          <div id="hafalan-creator-box" class="hidden glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Catat Setoran Hafalan Al-Qur'an</h4>
+                <p id="hafalan-creator-desc" class="text-xs text-slate-500">Hanya Admin dan BPH yang dapat menambahkan, mengedit, atau menghapus setoran hafalan.</p>
+              </div>
+              <span id="hafalan-role-badge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Akses Pengurus</span>
+            </div>
+
+            <form id="hafalan-create-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Mahasiswa / Penyetor</label>
+                <select id="haf-member-select" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Setoran</label>
+                <input type="date" id="haf-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Juz / Surah & Ayat</label>
+                <input type="text" id="haf-surah" required placeholder="Contoh: Juz 30 — An-Naba 1-40" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Predikat / Kelancaran</label>
+                <select id="haf-grade" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+                  <option value="Mumtaz (Sangat Lancar)">Mumtaz (Sangat Lancar)</option>
+                  <option value="Jayyid Jiddan (Lancar)">Jayyid Jiddan (Lancar)</option>
+                  <option value="Jayyid (Cukup Lancar)">Jayyid (Cukup Lancar)</option>
+                  <option value="Muraja'ah (Perlu Pengulangan)">Muraja'ah (Perlu Pengulangan)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Penyimak (Ustadz / BPH / Admin)</label>
+                <input type="text" id="haf-examiner" required placeholder="Nama penyimak setoran" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Tajwid / Evaluasi</label>
+                <input type="text" id="haf-notes" placeholder="Catatan tambahan (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+                <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-5 transition">
+                  + Simpan Setoran Hafalan
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Daftar & Rekap Setoran Hafalan -->
+          <div class="glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Rekap & Riwayat Setoran Hafalan Al-Qur'an</h4>
+                <p id="hafalan-list-desc" class="text-xs text-slate-500">Daftar pencatatan hafalan mahasiswa UPZ Universitas Pamulang</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="downloadHafalanPdf()" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
+                  ⬇ Unduh PDF Hafalan
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Kampus Khusus Admin -->
+            <div id="hafalan-admin-campus-tabs" class="hidden flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
+              <button type="button" id="haf-tab-all" onclick="setHafalanCampusFilter('all')" class="px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition">
+                Semua Kampus (Pusat & Serang)
+              </button>
+              <button type="button" id="haf-tab-pusat" onclick="setHafalanCampusFilter('pusat')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏛️ Kampus Pamulang Pusat
+              </button>
+              <button type="button" id="haf-tab-serang" onclick="setHafalanCampusFilter('serang')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏫 Kampus Pamulang Serang
+              </button>
+            </div>
+
+            <div id="hafalan-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            <div id="hafalan-table-wrap" class="overflow-x-auto"></div>
+          </div>
+        </section>
+
+        <!-- BISYAROH JUM'AT BERKAH -->
+        <section id="panel-bisyaroh" class="hidden space-y-5">
+          <!-- Form Tambah Perhitungan Bisyaroh Jum'at Berkah (Khusus Admin) -->
+          <div id="admin-bisyaroh-creator" class="hidden glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Tambah Perhitungan Bisyaroh Jum'at Berkah</h4>
+                <p class="text-xs text-slate-500">Hanya Admin yang dapat menghitung, menambah, mengedit, dan menghapus data Bisyaroh Jum'at Berkah.</p>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">Khusus Admin</span>
+            </div>
+
+            <form id="bisyaroh-create-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Penerima (User / BPH)</label>
+                <select id="bis-member-select" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan Kegiatan / Periode</label>
+                <input type="text" id="bis-title" required value="Bisyaroh Jum'at Berkah" placeholder="Contoh: Bisyaroh Jum'at Berkah Pekan 1" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
+                <input type="date" id="bis-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah Kehadiran / Sesi Jum'at Berkah</label>
+                <input type="number" id="bis-sessions" min="1" value="1" oninput="updateBisyarohCreatePreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nominal Bisyaroh per Sesi (Rp)</label>
+                <input type="number" id="bis-rate" min="0" value="50000" oninput="updateBisyarohCreatePreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Potongan / Penyesuaian (Rp)</label>
+                <input type="number" id="bis-deduction" min="0" value="0" oninput="updateBisyarohCreatePreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-teal-50/70 border border-teal-200 px-4 py-3">
+                <div class="text-xs text-teal-950">
+                  <span class="font-semibold">Estimasi Total Bisyaroh Jum'at Berkah Diterima:</span>
+                  <span id="bis-create-total-preview" class="ml-2 text-base font-extrabold text-teal-800">Rp50.000</span>
+                </div>
+                <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-5 transition">
+                  + Simpan Bisyaroh Jum'at Berkah
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Rekap & Daftar Bisyaroh Jum'at Berkah -->
+          <div class="glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Rekap & Perhitungan Bisyaroh Jum'at Berkah</h4>
+                <p id="bisyaroh-list-desc" class="text-xs text-slate-500">Rincian perhitungan Bisyaroh Jum'at Berkah berdasarkan jumlah sesi & nominal</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="downloadBisyarohPdf()" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
+                  ⬇ Unduh PDF Bisyaroh
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Kampus Khusus Admin -->
+            <div id="bisyaroh-admin-campus-tabs" class="hidden flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
+              <button type="button" id="bis-tab-all" onclick="setBisyarohCampusFilter('all')" class="px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition">
+                Semua Kampus (Pusat & Serang)
+              </button>
+              <button type="button" id="bis-tab-pusat" onclick="setBisyarohCampusFilter('pusat')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏛️ Kampus Pamulang Pusat
+              </button>
+              <button type="button" id="bis-tab-serang" onclick="setBisyarohCampusFilter('serang')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏫 Kampus Pamulang Serang
+              </button>
+            </div>
+
+            <div id="bisyaroh-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+            <!-- Rekapan Otomatis per Nama Mahasiswa (Bisyaroh Jum'at Berkah) -->
+            <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/30 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h5 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">Rekapan Otomatis per Nama Mahasiswa — Bisyaroh Jum'at Berkah</h5>
+                  <p class="text-[11px] text-slate-600">Total otomatis seluruh Bisyaroh Jum'at Berkah yang diterima tiap mahasiswa</p>
+                </div>
+                <button type="button" onclick="downloadBisyarohPerMemberPdf()" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-bold transition">
+                  ⬇ PDF Rekap per Nama
+                </button>
+              </div>
+              <div id="bisyaroh-member-recap-wrap" class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80"></div>
+            </div>
+
+            <div id="bisyaroh-table-wrap" class="overflow-x-auto"></div>
+          </div>
+        </section>
+
+        <!-- BISYAROH KELOMPOK (10% DIBAGI JUMLAH ANGGOTA) -->
+        <section id="panel-bisyaroh-kelompok" class="hidden space-y-5">
+          <!-- Form Tambah Perhitungan Bisyaroh Kelompok (Khusus Admin) -->
+          <div id="admin-bisyaroh-kelompok-creator" class="hidden glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Buat Perhitungan Bisyaroh Kelompok (Alokasi 10% ÷ Jumlah Orang)</h4>
+                <p class="text-xs text-slate-500">Klik anggota mahasiswa yang masuk dalam kelompok. Total dana otomatis diambil 10% lalu dibagi rata sesuai jumlah orang yang dipilih.</p>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">Khusus Admin</span>
+            </div>
+
+            <form id="bisyaroh-kelompok-create-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Kelompok / Kegiatan</label>
+                  <input type="text" id="biskel-group-name" required placeholder="Contoh: Kelompok 1 — Tim Lapangan" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Wilayah Kampus</label>
+                  <select id="biskel-campus" onchange="populateBisyarohKelompokMemberCheckboxes()" class="w-full rounded-xl border border-slate-200 bg-indigo-50/40 px-3 py-2 text-sm font-semibold text-indigo-900">
+                    <option value="pusat">Kampus 1 (Pamulang Pusat)</option>
+                    <option value="serang">Kampus 2 (Pamulang Serang)</option>
+                    <option value="all">Semua Kampus (Pusat & Serang)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
+                  <input type="date" id="biskel-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Total Dana / Perolehan (Rp)</label>
+                  <input type="number" id="biskel-gross-total" min="0" value="1000000" oninput="updateBisyarohKelompokCreatePreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900" />
+                </div>
+              </div>
+
+              <!-- Klik Pilih Mahasiswa Anggota Kelompok -->
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-extrabold text-slate-800">👥 Klik Siapa Saja Anggota Kelompok</span>
+                    <span id="biskel-selected-count-badge" class="ml-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 orang dipilih</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleAllBisyarohKelompokMembers('create', true)" class="px-3 py-1 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">
+                      ✓ Pilih Semua
+                    </button>
+                    <button type="button" onclick="toggleAllBisyarohKelompokMembers('create', false)" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold transition">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+                <div id="biskel-members-checkbox-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+              </div>
+
+              <!-- Ringkasan Kalkulasi 10% / Jumlah Orang -->
+              <div class="rounded-2xl bg-gradient-to-r from-indigo-50 to-teal-50 border border-indigo-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs flex-1">
+                  <div>
+                    <span class="text-slate-500 block">1. Total × 10%:</span>
+                    <span id="biskel-preview-ten-percent" class="text-sm font-extrabold text-indigo-900">Rp100.000</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-500 block">2. Dibagi Jumlah Mahasiswa:</span>
+                    <span id="biskel-preview-member-count" class="text-sm font-extrabold text-slate-900">0 orang</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-500 block">3. Hasil Akhir per Mahasiswa:</span>
+                    <span id="biskel-preview-per-person" class="text-base font-extrabold text-teal-800">Rp0 / orang</span>
+                  </div>
+                </div>
+                <button type="submit" class="rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-5 transition shrink-0">
+                  + Simpan Bisyaroh Kelompok
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Rekap & Daftar Bisyaroh Kelompok -->
+          <div class="glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">Rekap Bisyaroh Kelompok (10% Dibagi Rata Anggota)</h4>
+                <p id="bisyaroh-kelompok-list-desc" class="text-xs text-slate-500">Rincian pembagian 10% bisyaroh kelompok berdasarkan jumlah anggota yang dipilih</p>
+              </div>
+              <button type="button" onclick="downloadBisyarohKelompokPdf()" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
+                ⬇ Unduh PDF Bisyaroh Kelompok
+              </button>
+            </div>
+
+            <!-- Filter Kampus Khusus Admin -->
+            <div id="biskel-admin-campus-tabs" class="hidden flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
+              <button type="button" id="biskel-tab-all" onclick="setBisyarohKelompokCampusFilter('all')" class="px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition">
+                Semua Kampus (Pusat & Serang)
+              </button>
+              <button type="button" id="biskel-tab-pusat" onclick="setBisyarohKelompokCampusFilter('pusat')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏛️ Kampus Pamulang Pusat
+              </button>
+              <button type="button" id="biskel-tab-serang" onclick="setBisyarohKelompokCampusFilter('serang')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                🏫 Kampus Pamulang Serang
+              </button>
+            </div>
+
+            <div id="bisyaroh-kelompok-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+            <!-- Rekapan Otomatis per Nama Mahasiswa (Bisyaroh Kelompok 10%) -->
+            <div class="rounded-2xl border border-teal-200/80 bg-teal-50/30 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h5 class="text-xs font-extrabold uppercase tracking-wider text-teal-950">Rekapan Otomatis per Nama Mahasiswa — Bisyaroh Kelompok (10%)</h5>
+                  <p class="text-[11px] text-slate-600">Total otomatis pembagian 10% yang diterima masing-masing mahasiswa dari seluruh kelompok</p>
+                </div>
+                <button type="button" onclick="downloadBisyarohKelompokPerMemberPdf()" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">
+                  ⬇ PDF Rekap per Nama
+                </button>
+              </div>
+              <div id="bisyaroh-kelompok-member-recap-wrap" class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80"></div>
+            </div>
+
+            <div id="bisyaroh-kelompok-cards-wrap" class="space-y-3.5"></div>
+          </div>
+        </section>
+
         <!-- PROFIL -->
         <section id="panel-profil" class="hidden space-y-5">
           <div id="profil-card-wrap" class="glass-card rounded-3xl p-5 sm:p-6"></div>
@@ -745,25 +1127,25 @@
             <div class="rounded-2xl bg-teal-50/60 border border-teal-200 p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h5 class="text-sm font-extrabold text-teal-950">Pengaturan Batas Waktu Presensi</h5>
-                  <p class="text-xs text-slate-600">Pilih apakah presensi dibatasi jam tertentu atau bebas tanpa batas waktu.</p>
+                  <h5 class="text-sm font-extrabold text-teal-950">Pengaturan Jam & Status Terlambat Presensi</h5>
+                  <p class="text-xs text-slate-600">Atur jam mulai & batas jam tepat waktu. Jika user absen melewati batas jam tersebut, tetap dinyatakan <b>Hadir</b> dengan keterangan <b>Terlambat</b>.</p>
                 </div>
                 <label class="inline-flex items-center gap-2 cursor-pointer bg-white border border-teal-200 px-3 py-1.5 rounded-xl">
                   <input type="checkbox" id="set-presensi-time-enabled" onchange="onTogglePresensiTimeSetting()" class="rounded text-teal-600 focus:ring-teal-500" />
-                  <span class="text-xs font-extrabold text-teal-900">Gunakan Batas Waktu Presensi</span>
+                  <span class="text-xs font-extrabold text-teal-900">Aktifkan Batas Jam Tepat Waktu</span>
                 </label>
               </div>
               <div id="set-presensi-time-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Mulai Presensi (WIB)</label>
-                  <input type="time" id="set-presensi-time-start" value="07:00" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold" />
+                  <input type="time" id="set-presensi-time-start" value="07:00" onchange="onTogglePresensiTimeSetting()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Selesai / Tutup Presensi (WIB)</label>
-                  <input type="time" id="set-presensi-time-end" value="17:00" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold" />
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Batas Jam Tepat Waktu (Lewat = Hadir Terlambat)</label>
+                  <input type="time" id="set-presensi-time-end" value="08:00" onchange="onTogglePresensiTimeSetting()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold" />
                 </div>
               </div>
-              <p id="set-presensi-time-status-text" class="text-[11px] font-semibold text-teal-800">Status saat ini: Tidak menggunakan batas waktu (Bebas kapan saja).</p>
+              <p id="set-presensi-time-status-text" class="text-[11px] font-semibold text-teal-800">Status saat ini: Tidak menggunakan batas jam (Semua presensi tercatat tepat waktu).</p>
             </div>
 
             <!-- Pengaturan Lokasi & Radius Presensi per Kampus -->
@@ -1081,6 +1463,173 @@
     </div>
   </div>
 
+  <!-- Modal Edit Setoran Hafalan (Khusus Admin & BPH) -->
+  <div id="hafalan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-extrabold text-slate-900">Edit Catatan Setoran Hafalan</h4>
+        <button type="button" onclick="closeHafalanModal()" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="hafalan-edit-form" class="space-y-3">
+        <input type="hidden" id="edit-haf-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Mahasiswa Penyetor</label>
+          <select id="edit-haf-member" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Setoran</label>
+            <input type="date" id="edit-haf-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Predikat Kelancaran</label>
+            <select id="edit-haf-grade" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+              <option value="Mumtaz (Sangat Lancar)">Mumtaz (Sangat Lancar)</option>
+              <option value="Jayyid Jiddan (Lancar)">Jayyid Jiddan (Lancar)</option>
+              <option value="Jayyid (Cukup Lancar)">Jayyid (Cukup Lancar)</option>
+              <option value="Muraja'ah (Perlu Pengulangan)">Muraja'ah (Perlu Pengulangan)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Juz / Surah & Ayat</label>
+          <input type="text" id="edit-haf-surah" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Penyimak</label>
+          <input type="text" id="edit-haf-examiner" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Catatan Tajwid / Evaluasi</label>
+          <textarea id="edit-haf-notes" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeHafalanModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-xs font-bold text-white">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Perhitungan Bisyaroh Jum'at Berkah (Khusus Admin) -->
+  <div id="bisyaroh-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-extrabold text-slate-900">Edit Perhitungan Bisyaroh Jum'at Berkah</h4>
+        <button type="button" onclick="closeBisyarohModal()" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="bisyaroh-edit-form" class="space-y-3">
+        <input type="hidden" id="edit-bis-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Penerima (User / BPH)</label>
+          <select id="edit-bis-member" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan Kegiatan / Periode</label>
+          <input type="text" id="edit-bis-title" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input type="date" id="edit-bis-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status Penyaluran</label>
+            <select id="edit-bis-status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+              <option value="Belum Dibayarkan">Belum Dibayarkan</option>
+              <option value="Sudah Dibayarkan">Sudah Dibayarkan</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Sesi</label>
+            <input type="number" id="edit-bis-sessions" min="1" oninput="updateBisyarohEditPreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Bisyaroh / Sesi</label>
+            <input type="number" id="edit-bis-rate" min="0" oninput="updateBisyarohEditPreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Potongan</label>
+            <input type="number" id="edit-bis-deduction" min="0" oninput="updateBisyarohEditPreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-100 px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <span class="font-semibold text-indigo-900">Total Bisyaroh Jum'at Berkah Bersih:</span>
+          <span id="edit-bis-total-preview" class="text-sm font-extrabold text-indigo-950">Rp0</span>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBisyarohModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-xs font-bold text-white">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Bisyaroh Kelompok (Khusus Admin) -->
+  <div id="bisyaroh-kelompok-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-extrabold text-slate-900">Edit Bisyaroh Kelompok (10% ÷ Jumlah Orang)</h4>
+        <button type="button" onclick="closeBisyarohKelompokModal()" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="bisyaroh-kelompok-edit-form" class="space-y-3">
+        <input type="hidden" id="edit-biskel-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Kelompok / Kegiatan</label>
+            <input type="text" id="edit-biskel-group-name" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Wilayah Kampus</label>
+            <select id="edit-biskel-campus" onchange="populateEditBisyarohKelompokMembers()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+              <option value="pusat">Kampus 1 (Pamulang Pusat)</option>
+              <option value="serang">Kampus 2 (Pamulang Serang)</option>
+              <option value="all">Semua Kampus (Pusat & Serang)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input type="date" id="edit-biskel-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Total Dana (Rp)</label>
+            <input type="number" id="edit-biskel-gross-total" min="0" oninput="updateBisyarohKelompokEditPreview()" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status Penyaluran</label>
+            <select id="edit-biskel-status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+              <option value="Belum Dibayarkan">Belum Dibayarkan</option>
+              <option value="Sudah Dibayarkan">Sudah Dibayarkan</option>
+            </select>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">Klik Anggota Kelompok (<span id="edit-biskel-selected-count">0</span> orang)</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleAllBisyarohKelompokMembers('edit', true)" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-bold">Pilih Semua</button>
+              <button type="button" onclick="toggleAllBisyarohKelompokMembers('edit', false)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-bold">Reset</button>
+            </div>
+          </div>
+          <div id="edit-biskel-members-checkbox-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-100 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span>1. Total × 10%: <strong id="edit-biskel-ten-percent">Rp0</strong></span>
+          <span>2. Dibagi: <strong id="edit-biskel-member-count">0 orang</strong></span>
+          <span class="font-extrabold text-teal-800">3. Hasil Akhir / Mahasiswa: <strong id="edit-biskel-per-person">Rp0</strong></span>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBisyarohKelompokModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-xs font-bold text-white">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Firebase SDK untuk Sinkronisasi Cloud Real-Time Antar-Perangkat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1231,21 +1780,55 @@
           label: 'Layanan Zakat & Infaq Kampus'
         }
       ],
+      hafalan: [
+        {
+          id: 'haf1',
+          memberId: 'm1',
+          campus: 'pusat',
+          date: new Date().toISOString().slice(0, 10),
+          surah: 'Juz 30 — An-Naba 1-40',
+          grade: 'Mumtaz (Sangat Lancar)',
+          examiner: 'Administrator UPZ UNPAM',
+          notes: 'Makhraj dan panjang pendek sudah baik.'
+        }
+      ],
+      bisyaroh: [
+        {
+          id: 'bis1',
+          memberId: 'm1',
+          campus: 'pusat',
+          date: new Date().toISOString().slice(0, 10),
+          title: "Bisyaroh Jum'at Berkah",
+          sessions: 2,
+          rate: 50000,
+          deduction: 0,
+          status: 'Belum Dibayarkan'
+        }
+      ],
+      bisyarohKelompok: [
+        {
+          id: 'biskel1',
+          groupName: 'Kelompok 1 — Layanan Kampus Pusat',
+          campus: 'pusat',
+          date: new Date().toISOString().slice(0, 10),
+          grossTotal: 1000000,
+          memberIds: ['m1'],
+          status: 'Belum Dibayarkan'
+        }
+      ],
       schedules: [],
       customFeatures: [],
       organizationProfile: {
-        moto: 'Amanah dalam Mengelola, Tepat dalam Menyalurkan, Berkah untuk Umat.',
-        jargon: 'UPZ UNPAM: Berbagi Zakat, Menguatkan Umat, Membangun Peradaban!',
-        visi: 'Menjadi Unit Pengumpul Zakat kampus yang amanah, profesional, transparan, dan berdampak luas bagi kesejahteraan sivitas akademika dan masyarakat.',
+        moto: 'Amanah, Profesional, dan Bermanfaat bagi Umat.',
+        jargon: 'UPZ UNPAM: Berbagi Berkah, Membangun Peradaban!',
+        visi: 'Menjadi lembaga pengelola zakat, infaq, dan sedekah kampus yang amanah, transparan, dan berdampak luas bagi sivitas akademika dan masyarakat.',
         misi: [
-          'Mengoptimalkan penghimpunan zakat, infaq, dan sedekah di lingkungan Universitas Pamulang.',
-          'Menyalurkan dana ZIS secara tepat sasaran melalui program pendidikan, sosial, dan pemberdayaan.',
-          'Menerapkan tata kelola administrasi yang akuntabel, transparan, dan berbasis digital.'
+          'Menghimpun dan menyalurkan dana zakat, infaq, dan sedekah secara tepat sasaran.',
+          'Meningkatkan literasi dan kesadaran berzakat di lingkungan Universitas Pamulang.',
+          'Menyelenggarakan program pemberdayaan pendidikan dan sosial kemasyarakatan.'
         ],
         struktural: [
-          { id: 'st1', jabatan: 'Ketua UPZ UNPAM', nama: 'Dr. H. Ahmad Sutrisno, M.Ag.', bidang: 'Pimpinan Umum' },
-          { id: 'st2', jabatan: 'Sekretaris', nama: 'Nurul Hidayah, S.E., M.M.', bidang: 'Administrasi & Kesekretariatan' },
-          { id: 'st3', jabatan: 'Bendahara', nama: 'Rizky Pratama, S.Ak.', bidang: 'Keuangan & Pelaporan' }
+          { id: 'st1', jabatan: 'Ketua UPZ UNPAM', nama: 'Pengurus Inti UPZ', bidang: 'Pimpinan Umum' }
         ]
       }
     };
@@ -1272,7 +1855,10 @@
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let rekapCampusFilter = 'all';
-
+    let billsCampusFilter = 'all';
+    let hafalanCampusFilter = 'all';
+    let bisyarohCampusFilter = 'all';
+    let bisyarohKelompokCampusFilter = 'all';
     const VIDEO_IDB_NAME = 'upz_unpam_media_db';
     const VIDEO_IDB_STORE = 'videos';
 
@@ -1348,15 +1934,17 @@
       const cfg = state.settings?.presensiTimeLimit || DEFAULT_STATE.settings.presensiTimeLimit;
       const enabled = Boolean(cfg.enabled);
       const startTime = cfg.startTime || '07:00';
-      const endTime = cfg.endTime || '17:00';
+      const endTime = cfg.endTime || '08:00';
 
       if (!enabled) {
         return {
           enabled: false,
           withinWindow: true,
+          beforeStart: false,
+          isLate: false,
           startTime,
           endTime,
-          label: 'Tanpa batas waktu (Bebas kapan saja saat dibuka)'
+          label: 'Tanpa batas jam (Tepat waktu selama presensi dibuka)'
         };
       }
 
@@ -1367,16 +1955,18 @@
       const startMinutes = (sh || 0) * 60 + (sm || 0);
       const endMinutes = (eh || 0) * 60 + (em || 0);
 
-      const withinWindow = startMinutes <= endMinutes
-        ? (nowMinutes >= startMinutes && nowMinutes <= endMinutes)
-        : (nowMinutes >= startMinutes || nowMinutes <= endMinutes);
+      const beforeStart = nowMinutes < startMinutes;
+      const isLate = nowMinutes > endMinutes;
+      const withinWindow = !beforeStart && !isLate;
 
       return {
         enabled: true,
         withinWindow,
+        beforeStart,
+        isLate,
         startTime,
         endTime,
-        label: `Batas Waktu Aktif: Pukul ${startTime} – ${endTime} WIB`
+        label: `Mulai ${startTime} WIB • Batas Tepat Waktu ${endTime} WIB (Lewat jam tetap Hadir + Terlambat)`
       };
     }
 
@@ -1391,12 +1981,15 @@
         if (!status.enabled) {
           badgeEl.textContent = 'Waktu Bebas';
           badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800';
-        } else if (status.withinWindow) {
-          badgeEl.textContent = `✓ Jam Aktif (${status.startTime}-${status.endTime})`;
-          badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800';
+        } else if (status.beforeStart) {
+          badgeEl.textContent = `⏳ Belum Mulai (Buka ${status.startTime})`;
+          badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+        } else if (status.isLate) {
+          badgeEl.textContent = `⚠️ Melewati ${status.endTime} (Hadir - Terlambat)`;
+          badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
         } else {
-          badgeEl.textContent = `✕ Di Luar Jam (${status.startTime}-${status.endTime})`;
-          badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
+          badgeEl.textContent = `✓ Tepat Waktu (${status.startTime}-${status.endTime})`;
+          badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800';
         }
       }
     }
@@ -1406,7 +1999,7 @@
       const fields = document.getElementById('set-presensi-time-fields');
       const statusText = document.getElementById('set-presensi-time-status-text');
       const startVal = document.getElementById('set-presensi-time-start')?.value || '07:00';
-      const endVal = document.getElementById('set-presensi-time-end')?.value || '17:00';
+      const endVal = document.getElementById('set-presensi-time-end')?.value || '08:00';
       const isOn = Boolean(chk?.checked);
       if (fields) {
         fields.classList.toggle('opacity-50', !isOn);
@@ -1414,8 +2007,8 @@
       }
       if (statusText) {
         statusText.textContent = isOn
-          ? `Status saat ini: Menggunakan batas waktu (${startVal} – ${endVal} WIB).`
-          : 'Status saat ini: Tidak menggunakan batas waktu (Bebas kapan saja).';
+          ? `Status saat ini: Mulai ${startVal} WIB, batas tepat waktu ${endVal} WIB (Absen di atas ${endVal} WIB tetap Hadir dengan keterangan Terlambat).`
+          : 'Status saat ini: Tidak menggunakan batas jam (Semua presensi tercatat tepat waktu).';
       }
     }
 
@@ -1496,6 +2089,9 @@
         bills: Array.isArray(parsed.bills) ? parsed.bills : [...DEFAULT_STATE.bills],
         documents: Array.isArray(parsed.documents) ? parsed.documents : [...DEFAULT_STATE.documents],
         markers: Array.isArray(parsed.markers) ? parsed.markers : [...DEFAULT_STATE.markers],
+        hafalan: Array.isArray(parsed.hafalan) ? parsed.hafalan : [...DEFAULT_STATE.hafalan],
+        bisyaroh: Array.isArray(parsed.bisyaroh) ? parsed.bisyaroh : [...DEFAULT_STATE.bisyaroh],
+        bisyarohKelompok: Array.isArray(parsed.bisyarohKelompok) ? parsed.bisyarohKelompok : [...DEFAULT_STATE.bisyarohKelompok],
         schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [...DEFAULT_STATE.schedules],
         customFeatures: Array.isArray(parsed.customFeatures) ? parsed.customFeatures : [...DEFAULT_STATE.customFeatures],
         organizationProfile: {
@@ -1800,6 +2396,9 @@
           renderDocuments();
           renderMembers();
           renderStrukturalAndIdentity();
+          renderHafalan();
+          renderBisyaroh();
+          renderBisyarohKelompok();
           renderProfil();
           renderCustomFeatures();
         } else {
@@ -1876,6 +2475,7 @@
       if (markerCampusSel && session.role === 'bph') {
         markerCampusSel.value = activeCampus;
       }
+      populateMarkerOfficersOptions();
     }
 
     function getPresensiTargetLocation(campusKey = null) {
@@ -2111,14 +2711,16 @@
       }
       const timeCheck = getPresensiTimeLimitStatus();
       updatePresensiTimeBanner();
-      if (timeCheck.enabled && !timeCheck.withinWindow) {
-        showToast(`Absen ditolak: Di luar batas waktu presensi (${timeCheck.startTime} – ${timeCheck.endTime} WIB).`);
+      if (timeCheck.enabled && timeCheck.beforeStart) {
+        showToast(`Presensi belum dimulai. Jadwal mulai pukul ${timeCheck.startTime} WIB.`);
         return false;
       }
       const campus = getSelectedPresensiCampus();
       const date = document.getElementById('pres-date')?.value;
       const activity = document.getElementById('pres-activity')?.value.trim();
-      const status = document.getElementById('pres-status')?.value || 'Hadir';
+      const rawStatus = document.getElementById('pres-status')?.value || 'Hadir';
+      const isLateSubmission = Boolean(timeCheck.enabled && timeCheck.isLate);
+      const finalStatus = isLateSubmission ? 'Hadir' : rawStatus;
       if (!date || !activity) {
         showToast('Pilih kegiatan aktif yang sesuai di Jadwal & Kalender terlebih dahulu.');
         return false;
@@ -2145,20 +2747,23 @@
       if (!geoResult.ok) {
         const target = getPresensiTargetLocation(campus);
         if (typeof geoResult.distance === 'number') {
-          showToast(`Absen ditolak: Jarak Anda ${Math.round(geoResult.distance)} m dari ${target.name} (maksimal 300 m).`);
+          showToast(`Absen ditolak: Jarak Anda ${Math.round(geoResult.distance)} meter dari ${target.name} (maksimal 300 meter).`);
         } else {
-          showToast(geoResult.reason || 'Aktifkan GPS untuk memverifikasi jarak 300 meter.');
+          showToast(geoResult.reason || 'Lokasi GPS tidak terdeteksi atau di luar radius 300 meter.');
         }
         return false;
       }
 
+      const nowTimeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       const newEntry = {
         id: 'a_' + Date.now(),
         memberId: session.memberId,
         campus,
         date,
         activity,
-        status,
+        status: finalStatus,
+        isLate: isLateSubmission,
+        submittedTime: nowTimeStr,
         distanceMeters: Math.round(geoResult.distance),
         submittedAt: new Date().toISOString()
       };
@@ -2170,7 +2775,11 @@
       renderUserAttendance();
       renderAdminRekap();
       renderBeranda();
-      showToast(`Presensi ${getCampusDisplayLabel(campus)} terkirim (${Math.round(geoResult.distance)} m).`);
+      showToast(
+        isLateSubmission
+          ? `Presensi ${getCampusDisplayLabel(campus)} tercatat: Hadir (Terlambat • ${nowTimeStr} WIB).`
+          : `Presensi ${getCampusDisplayLabel(campus)} terkirim (${Math.round(geoResult.distance)} m).`
+      );
       return false;
     }
 
@@ -2336,6 +2945,7 @@
         showToast('Gagal menyimpan ke penyimpanan lokal.');
       }
     }
+
     onEl('set-app-logo-file', 'change', async function (e) {
       if (session.role !== 'admin') return;
       const file = e.target?.files?.[0];
@@ -2504,23 +3114,6 @@
       playIntroSplash();
     }
 
-    onEl('set-app-logo-file', 'change', function (e) {
-      if (session.role !== 'admin') return;
-      const file = e.target?.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        if (typeof reader.result === 'string') {
-          state.settings.appLogo = reader.result;
-          state.settings.appLogoName = file.name;
-          saveState();
-          renderAppLogos();
-          showToast('Logo utama aplikasi berhasil diganti.');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
     function clearAppLogo() {
       if (session.role !== 'admin') return;
       state.settings.appLogo = null;
@@ -2651,6 +3244,8 @@
         document.getElementById('admin-bill-creator').classList.remove('hidden');
         document.getElementById('admin-doc-creator').classList.remove('hidden');
         document.getElementById('admin-member-creator').classList.remove('hidden');
+        document.getElementById('admin-bisyaroh-creator')?.classList.remove('hidden');
+        document.getElementById('admin-bisyaroh-kelompok-creator')?.classList.remove('hidden');
         document.getElementById('admin-moto-form')?.classList.remove('hidden');
         document.getElementById('admin-jargon-form')?.classList.remove('hidden');
         document.getElementById('admin-visimisi-actions')?.classList.remove('hidden');
@@ -2670,12 +3265,14 @@
         navPresensi.classList.remove('hidden');
         navRekap.classList.add('hidden');
         navDokumen.classList.remove('hidden');
-        navMahasiswa.classList.add('hidden');
+        navMahasiswa.classList.remove('hidden');
         navSetelan.classList.add('hidden');
         document.getElementById('admin-marker-box').classList.toggle('hidden', !isBph);
         document.getElementById('admin-bill-creator').classList.add('hidden');
         document.getElementById('admin-doc-creator').classList.add('hidden');
         document.getElementById('admin-member-creator').classList.add('hidden');
+        document.getElementById('admin-bisyaroh-creator')?.classList.add('hidden');
+        document.getElementById('admin-bisyaroh-kelompok-creator')?.classList.add('hidden');
         document.getElementById('admin-moto-form')?.classList.add('hidden');
         document.getElementById('admin-jargon-form')?.classList.add('hidden');
         document.getElementById('admin-visimisi-actions')?.classList.add('hidden');
@@ -2684,17 +3281,21 @@
         document.getElementById('admin-struktural-form')?.classList.add('hidden');
         document.getElementById('btn-delete-moto')?.classList.add('hidden');
         document.getElementById('btn-delete-jargon')?.classList.add('hidden');
-        document.getElementById('user-attendance-box').classList.remove('hidden');
+        const userAttBox = document.getElementById('user-attendance-box');
+        if (userAttBox) {
+          userAttBox.classList.remove('hidden');
+          userAttBox.style.display = 'block';
+        }
       }
       renderPresensiAccessControl();
     }
 
     function switchTab(tabName) {
-      const adminOnlyTabs = ['rekap', 'mahasiswa', 'setelan'];
+      const adminOnlyTabs = ['rekap', 'setelan'];
       if (adminOnlyTabs.includes(tabName) && session.role !== 'admin') tabName = 'beranda';
 
       currentTab = tabName;
-      const tabs = ['beranda', 'jadwal', 'presensi', 'rekap', 'tagihan', 'dokumen', 'mahasiswa', 'struktural', 'profil', 'setelan'];
+      const tabs = ['beranda', 'jadwal', 'presensi', 'rekap', 'tagihan', 'dokumen', 'mahasiswa', 'struktural', 'hafalan', 'bisyaroh', 'bisyaroh-kelompok', 'profil', 'setelan'];
       tabs.forEach(t => {
         const panel = document.getElementById(`panel-${t}`);
         if (panel) panel.classList.toggle('hidden', t !== tabName);
@@ -2731,6 +3332,15 @@
       if (tabName === 'struktural') {
         renderStrukturalAndIdentity();
       }
+      if (tabName === 'hafalan') {
+        renderHafalan();
+      }
+      if (tabName === 'bisyaroh') {
+        renderBisyaroh();
+      }
+      if (tabName === 'bisyaroh-kelompok') {
+        renderBisyarohKelompok();
+      }
 
       const titles = {
         beranda: ['Beranda', 'Informasi utama & ringkasan layanan UPZ Universitas Pamulang'],
@@ -2741,6 +3351,9 @@
         dokumen: ['Arsip & Dokumen', 'Dokumen resmi UPZ Universitas Pamulang'],
         mahasiswa: ['Data Mahasiswa', 'Informasi mahasiswa & jadwal kelas'],
         struktural: ['Struktural, Moto, Jargon & Visi Misi', 'Susunan pengurus, moto, jargon, serta visi & misi UPZ Universitas Pamulang'],
+        hafalan: ['Setoran Hafalan Al-Qur\'an', 'Pencatatan dan rekap setoran hafalan mahasiswa (Edit khusus Admin & BPH)'],
+        bisyaroh: ['Bisyaroh Jum\'at Berkah', 'Perhitungan Bisyaroh Jum\'at Berkah kegiatan (Kelola & edit khusus Admin)'],
+        'bisyaroh-kelompok': ['Bisyaroh Kelompok (10%)', 'Perhitungan 10% total dana dibagi rata sesuai jumlah anggota kelompok yang dipilih'],
         profil: ['Profil', 'Informasi akun & biodata'],
         setelan: ['Setelan', 'Atur logo, info beranda, alamat kop PDF, logo 1-3 & fitur tambahan']
       };
@@ -2775,8 +3388,1333 @@
       renderDocuments();
       renderMembers();
       renderStrukturalAndIdentity();
+      renderHafalan();
+      renderBisyaroh();
+      renderBisyarohKelompok();
       renderProfil();
       renderSettingsForm();
+    }
+
+    function setHafalanCampusFilter(filterKey) {
+      hafalanCampusFilter = filterKey === 'pusat' || filterKey === 'serang' ? filterKey : 'all';
+      const tabAll = document.getElementById('haf-tab-all');
+      const tabPusat = document.getElementById('haf-tab-pusat');
+      const tabSerang = document.getElementById('haf-tab-serang');
+      const activeBtn = 'px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition';
+      const idleBtn = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition';
+      if (tabAll) tabAll.className = hafalanCampusFilter === 'all' ? activeBtn : idleBtn;
+      if (tabPusat) tabPusat.className = hafalanCampusFilter === 'pusat' ? activeBtn : idleBtn;
+      if (tabSerang) tabSerang.className = hafalanCampusFilter === 'serang' ? activeBtn : idleBtn;
+      renderHafalan();
+    }
+
+    function populateHafalanMemberSelects() {
+      const isAdmin = session.role === 'admin';
+      const activeCampus = normalizeCampusKey(session.campus);
+      const members = state.members.filter(m => {
+        if (m.role === 'admin') return false;
+        if (isAdmin) return true;
+        return normalizeCampusKey(m.campus) === activeCampus;
+      });
+      const optionsHtml = members.length
+        ? members
+            .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.nim)}) — ${escapeHtml(getCampusDisplayLabel(m.campus))}</option>`)
+            .join('')
+        : `<option value="">Belum ada mahasiswa terdaftar</option>`;
+
+      const createSel = document.getElementById('haf-member-select');
+      const editSel = document.getElementById('edit-haf-member');
+      if (createSel) {
+        const prev = createSel.value;
+        createSel.innerHTML = optionsHtml;
+        if (prev && members.some(m => m.id === prev)) createSel.value = prev;
+      }
+      if (editSel) {
+        const prevEdit = editSel.value;
+        editSel.innerHTML = optionsHtml;
+        if (prevEdit && members.some(m => m.id === prevEdit)) editSel.value = prevEdit;
+      }
+    }
+
+    function renderHafalan() {
+      if (!Array.isArray(state.hafalan)) {
+        state.hafalan = [];
+      }
+      const isAdmin = session.role === 'admin';
+      const isBph = session.role === 'bph';
+      const canManage = isAdmin || isBph;
+      const activeCampus = normalizeCampusKey(session.campus);
+
+      const creatorBox = document.getElementById('hafalan-creator-box');
+      const roleBadge = document.getElementById('hafalan-role-badge');
+      const adminTabs = document.getElementById('hafalan-admin-campus-tabs');
+      const summaryWrap = document.getElementById('hafalan-summary-cards');
+      const tableWrap = document.getElementById('hafalan-table-wrap');
+      const listDesc = document.getElementById('hafalan-list-desc');
+      const dateInput = document.getElementById('haf-date');
+      const examinerInput = document.getElementById('haf-examiner');
+
+      if (creatorBox) {
+        creatorBox.classList.toggle('hidden', !canManage);
+      }
+      if (canManage) {
+        populateHafalanMemberSelects();
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+        if (examinerInput && !examinerInput.value) {
+          examinerInput.value = session.displayName || (isAdmin ? 'Administrator UPZ UNPAM' : 'Pengurus BPH');
+        }
+        if (roleBadge) {
+          roleBadge.textContent = isAdmin
+            ? 'Admin • Semua Kampus'
+            : `BPH • ${getCampusDisplayLabel(activeCampus)}`;
+        }
+      }
+
+      if (adminTabs) {
+        adminTabs.classList.toggle('hidden', !isAdmin);
+        adminTabs.classList.toggle('flex', isAdmin);
+      }
+
+      const filteredRows = state.hafalan.filter(item => {
+        const m = state.members.find(x => x.id === item.memberId);
+        const itemCampus = normalizeCampusKey(item.campus || m?.campus || 'pusat');
+        if (isAdmin) {
+          return hafalanCampusFilter === 'all' || itemCampus === hafalanCampusFilter;
+        }
+        if (isBph) {
+          return itemCampus === activeCampus;
+        }
+        return item.memberId === session.memberId;
+      });
+
+      if (listDesc) {
+        listDesc.textContent = isAdmin
+          ? 'Admin dapat menghitung, menambah, mengedit, mengubah status bayar, dan menghapus Bisyaroh Jum\'at Berkah.'
+          : 'Rincian perhitungan Bisyaroh Jum\'at Berkah Anda yang ditetapkan oleh Admin (hanya lihat).';
+      }
+
+      if (summaryWrap) {
+        const totalAll = filteredRows.reduce((sum, r) => sum + calculateBisyarohTotal(r), 0);
+        const totalPaid = filteredRows
+          .filter(r => r.status === 'Sudah Dibayarkan')
+          .reduce((sum, r) => sum + calculateBisyarohTotal(r), 0);
+        const totalPending = Math.max(0, totalAll - totalPaid);
+
+        summaryWrap.innerHTML = `
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5">
+            <div class="text-xs font-semibold text-indigo-700">Total Bisyaroh Jum'at Berkah</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-0.5">${formatRupiah(totalAll)}</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-100 p-3.5">
+            <div class="text-xs font-semibold text-teal-700">Sudah Dibayarkan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-teal-900 mt-0.5">${formatRupiah(totalPaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5">
+            <div class="text-xs font-semibold text-amber-700">Belum Dibayarkan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-amber-900 mt-0.5">${formatRupiah(totalPending)}</div>
+          </div>
+        `;
+      }
+
+      if (!tableWrap) return;
+      if (!filteredRows.length) {
+        tableWrap.innerHTML = `<p class="text-xs text-slate-500 py-2">Belum ada data perhitungan Bisyaroh Jum'at Berkah yang tercatat.</p>`;
+        return;
+      }
+
+      tableWrap.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+              <th class="py-2.5 px-3">Tanggal</th>
+              <th class="py-2.5 px-3">Mahasiswa & Kampus</th>
+              <th class="py-2.5 px-3">Juz / Surah & Ayat</th>
+              <th class="py-2.5 px-3">Predikat</th>
+              <th class="py-2.5 px-3">Penyimak & Catatan</th>
+              ${canManage ? '<th class="py-2.5 px-3 text-right">Aksi</th>' : ''}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${filteredRows.map(r => {
+              const m = state.members.find(x => x.id === r.memberId) || { name: 'Mahasiswa', nim: '-', campus: r.campus || 'pusat' };
+              const itemCampus = normalizeCampusKey(r.campus || m.campus);
+              const badgeCls = String(r.grade || '').startsWith('Mumtaz')
+                ? 'bg-teal-100 text-teal-800'
+                : String(r.grade || '').startsWith('Jayyid')
+                  ? 'bg-sky-100 text-sky-800'
+                  : 'bg-amber-100 text-amber-800';
+              return `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(r.date)}</td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-extrabold text-slate-900">${escapeHtml(m.name)}</div>
+                    <div class="text-[11px] text-indigo-700 font-semibold">${escapeHtml(m.nim)} • ${escapeHtml(getCampusDisplayLabel(itemCampus))}</div>
+                  </td>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(r.surah)}</td>
+                  <td class="py-2.5 px-3">
+                    <span class="px-2.5 py-0.5 rounded-full font-bold ${badgeCls}">${escapeHtml(r.grade || '-')}</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-slate-700">
+                    <div class="font-semibold text-slate-800">Penyimak: ${escapeHtml(r.examiner || '-')}</div>
+                    ${r.notes ? `<div class="text-[11px] text-slate-500 mt-0.5">📝 ${escapeHtml(r.notes)}</div>` : ''}
+                  </td>
+                  ${canManage ? `
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                      <button type="button" onclick="openHafalanModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold mr-1">
+                        Edit
+                      </button>
+                      <button type="button" onclick="deleteHafalan('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
+                        Hapus
+                      </button>
+                    </td>
+                  ` : ''}
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    onEl('hafalan-create-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin' && session.role !== 'bph') {
+        showToast('Hanya Admin dan BPH yang dapat mencatat setoran hafalan.');
+        return;
+      }
+      const memberId = document.getElementById('haf-member-select')?.value;
+      const date = document.getElementById('haf-date')?.value;
+      const surah = document.getElementById('haf-surah')?.value.trim();
+      const grade = document.getElementById('haf-grade')?.value || 'Mumtaz (Sangat Lancar)';
+      const examiner = document.getElementById('haf-examiner')?.value.trim() || session.displayName || 'Pengurus UPZ';
+      const notes = document.getElementById('haf-notes')?.value.trim() || '';
+      if (!memberId || !date || !surah) {
+        showToast('Lengkapi nama mahasiswa, tanggal, dan surah/ayat hafalan.');
+        return;
+      }
+      const targetMember = state.members.find(m => m.id === memberId);
+      const campus = normalizeCampusKey(targetMember?.campus || session.campus);
+      if (session.role === 'bph' && campus !== normalizeCampusKey(session.campus)) {
+        showToast('BPH hanya dapat mencatat setoran hafalan di wilayah kampusnya.');
+        return;
+      }
+      if (!Array.isArray(state.hafalan)) state.hafalan = [];
+
+      state.hafalan.unshift({
+        id: 'haf_' + Date.now(),
+        memberId,
+        campus,
+        date,
+        surah,
+        grade,
+        examiner,
+        notes
+      });
+      saveState();
+      document.getElementById('bis-title').value = "Bisyaroh Jum'at Berkah";
+      document.getElementById('bis-sessions').value = '1';
+      document.getElementById('bis-deduction').value = '0';
+      updateBisyarohCreatePreview();
+      renderBisyaroh();
+      showToast('Perhitungan Bisyaroh Jum\'at Berkah berhasil disimpan.');
+    });
+
+    function openHafalanModal(id) {
+      if (session.role !== 'admin' && session.role !== 'bph') {
+        showToast('Hanya Admin dan BPH yang dapat mengedit setoran hafalan.');
+        return;
+      }
+      const item = (state.hafalan || []).find(h => h.id === id);
+      if (!item) return;
+      if (session.role === 'bph' && normalizeCampusKey(item.campus) !== normalizeCampusKey(session.campus)) {
+        showToast('BPH hanya dapat mengedit data hafalan wilayah kampusnya.');
+        return;
+      }
+      populateHafalanMemberSelects();
+      document.getElementById('edit-haf-id').value = item.id;
+      document.getElementById('edit-haf-member').value = item.memberId;
+      document.getElementById('edit-haf-date').value = item.date || '';
+      document.getElementById('edit-haf-grade').value = item.grade || 'Mumtaz (Sangat Lancar)';
+      document.getElementById('edit-haf-surah').value = item.surah || '';
+      document.getElementById('edit-haf-examiner').value = item.examiner || '';
+      document.getElementById('edit-haf-notes').value = item.notes || '';
+      const modal = document.getElementById('hafalan-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeHafalanModal() {
+      const modal = document.getElementById('hafalan-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    onEl('hafalan-edit-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin' && session.role !== 'bph') return;
+      const id = document.getElementById('edit-haf-id')?.value;
+      const item = (state.hafalan || []).find(h => h.id === id);
+      if (!item) return;
+      const nextMemberId = document.getElementById('edit-haf-member')?.value || item.memberId;
+      const targetMember = state.members.find(m => m.id === nextMemberId);
+
+      item.memberId = nextMemberId;
+      item.campus = normalizeCampusKey(targetMember?.campus || item.campus);
+      item.date = document.getElementById('edit-haf-date')?.value || item.date;
+      item.grade = document.getElementById('edit-haf-grade')?.value || item.grade;
+      item.surah = document.getElementById('edit-haf-surah')?.value.trim() || item.surah;
+      item.examiner = document.getElementById('edit-haf-examiner')?.value.trim() || item.examiner;
+      item.notes = document.getElementById('edit-haf-notes')?.value.trim() || '';
+      saveState();
+      closeHafalanModal();
+      renderHafalan();
+      showToast('Catatan setoran hafalan diperbarui.');
+    });
+
+    function deleteHafalan(id) {
+      if (session.role !== 'admin' && session.role !== 'bph') return;
+      const item = (state.hafalan || []).find(h => h.id === id);
+      if (!item) return;
+      if (session.role === 'bph' && normalizeCampusKey(item.campus) !== normalizeCampusKey(session.campus)) {
+        showToast('BPH hanya dapat menghapus data hafalan wilayah kampusnya.');
+        return;
+      }
+      state.hafalan = (state.hafalan || []).filter(h => h.id !== id);
+      saveState();
+      renderHafalan();
+      showToast('Catatan setoran hafalan dihapus.');
+    }
+
+    function downloadHafalanPdf() {
+      const isAdmin = session.role === 'admin';
+      const isBph = session.role === 'bph';
+      const activeCampus = normalizeCampusKey(session.campus);
+      const records = (state.hafalan || []).filter(item => {
+        const m = state.members.find(x => x.id === item.memberId);
+        const itemCampus = normalizeCampusKey(item.campus || m?.campus || 'pusat');
+        if (isAdmin) {
+          return hafalanCampusFilter === 'all' || itemCampus === hafalanCampusFilter;
+        }
+        if (isBph) {
+          return itemCampus === activeCampus;
+        }
+        return item.memberId === session.memberId;
+      });
+      const rows = records.map(r => {
+        const m = state.members.find(x => x.id === r.memberId) || { name: '-', campus: r.campus || 'pusat' };
+        return `${r.date} | ${m.name} | ${getCampusDisplayLabel(r.campus || m.campus)} | ${r.surah} | ${r.grade} | ${r.examiner}`;
+      });
+      const cols = ['Tanggal', 'Mahasiswa', 'Kampus', 'Juz / Surah', 'Predikat', 'Penyimak'];
+      const blob = generateSimplePdfBlob(
+        'Rekapitulasi Setoran Hafalan Al-Quran UPZ UNPAM',
+        rows.length ? rows : ['- | Belum ada data setoran hafalan | - | - | - | -'],
+        cols
+      );
+      triggerDownloadBlob(blob, 'rekap-setoran-hafalan-upz.pdf');
+      showToast('PDF Setoran Hafalan diunduh.');
+    }
+
+    function calculateBisyarohTotal(item) {
+      const sessions = Math.max(1, Number(item?.sessions || 1));
+      const rate = Math.max(0, Number(item?.rate || 0));
+      const deduction = Math.max(0, Number(item?.deduction || 0));
+      return Math.max(0, sessions * rate - deduction);
+    }
+
+    function updateBisyarohCreatePreview() {
+      const sessions = Math.max(1, parseInt(document.getElementById('bis-sessions')?.value, 10) || 1);
+      const rate = Math.max(0, parseInt(document.getElementById('bis-rate')?.value, 10) || 0);
+      const deduction = Math.max(0, parseInt(document.getElementById('bis-deduction')?.value, 10) || 0);
+      const net = Math.max(0, sessions * rate - deduction);
+      const el = document.getElementById('bis-create-total-preview');
+      if (el) el.textContent = formatRupiah(net);
+    }
+
+    function updateBisyarohEditPreview() {
+      const sessions = Math.max(1, parseInt(document.getElementById('edit-bis-sessions')?.value, 10) || 1);
+      const rate = Math.max(0, parseInt(document.getElementById('edit-bis-rate')?.value, 10) || 0);
+      const deduction = Math.max(0, parseInt(document.getElementById('edit-bis-deduction')?.value, 10) || 0);
+      const net = Math.max(0, sessions * rate - deduction);
+      const el = document.getElementById('edit-bis-total-preview');
+      if (el) el.textContent = formatRupiah(net);
+    }
+
+    function setBisyarohCampusFilter(filterKey) {
+      bisyarohCampusFilter = filterKey === 'pusat' || filterKey === 'serang' ? filterKey : 'all';
+      const tabAll = document.getElementById('bis-tab-all');
+      const tabPusat = document.getElementById('bis-tab-pusat');
+      const tabSerang = document.getElementById('bis-tab-serang');
+      const activeBtn = 'px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition';
+      const idleBtn = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition';
+      if (tabAll) tabAll.className = bisyarohCampusFilter === 'all' ? activeBtn : idleBtn;
+      if (tabPusat) tabPusat.className = bisyarohCampusFilter === 'pusat' ? activeBtn : idleBtn;
+      if (tabSerang) tabSerang.className = bisyarohCampusFilter === 'serang' ? activeBtn : idleBtn;
+      renderBisyaroh();
+    }
+
+    function populateBisyarohMemberSelects() {
+      const members = state.members.filter(m => m.role !== 'admin');
+      const optionsHtml = members.length
+        ? members
+            .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${m.role === 'bph' ? 'BPH' : 'User'}) — ${escapeHtml(getCampusDisplayLabel(m.campus))}</option>`)
+            .join('')
+        : `<option value="">Belum ada anggota terdaftar</option>`;
+
+      const createSel = document.getElementById('bis-member-select');
+      const editSel = document.getElementById('edit-bis-member');
+      if (createSel) {
+        const prev = createSel.value;
+        createSel.innerHTML = optionsHtml;
+        if (prev && members.some(m => m.id === prev)) createSel.value = prev;
+      }
+      if (editSel) {
+        const prevEdit = editSel.value;
+        editSel.innerHTML = optionsHtml;
+        if (prevEdit && members.some(m => m.id === prevEdit)) editSel.value = prevEdit;
+      }
+    }
+
+    function renderBisyaroh() {
+      if (!Array.isArray(state.bisyaroh)) {
+        state.bisyaroh = [];
+      }
+      const isAdmin = session.role === 'admin';
+      const creatorBox = document.getElementById('admin-bisyaroh-creator');
+      const adminTabs = document.getElementById('bisyaroh-admin-campus-tabs');
+      const summaryWrap = document.getElementById('bisyaroh-summary-cards');
+      const memberRecapWrap = document.getElementById('bisyaroh-member-recap-wrap');
+      const tableWrap = document.getElementById('bisyaroh-table-wrap');
+      const listDesc = document.getElementById('bisyaroh-list-desc');
+      const dateInput = document.getElementById('bis-date');
+
+      if (creatorBox) {
+        creatorBox.classList.toggle('hidden', !isAdmin);
+      }
+      if (isAdmin) {
+        populateBisyarohMemberSelects();
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+        updateBisyarohCreatePreview();
+      }
+
+      if (adminTabs) {
+        adminTabs.classList.toggle('hidden', !isAdmin);
+        adminTabs.classList.toggle('flex', isAdmin);
+      }
+
+      const filteredRows = state.bisyaroh.filter(item => {
+        const m = state.members.find(x => x.id === item.memberId);
+        const itemCampus = normalizeCampusKey(item.campus || m?.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohCampusFilter === 'all' || itemCampus === bisyarohCampusFilter;
+        }
+        return item.memberId === session.memberId;
+      });
+
+      if (listDesc) {
+        listDesc.textContent = isAdmin
+          ? 'Admin dapat menghitung, menambah, mengedit, mengubah status bayar, dan menghapus bisyaroh / fee.'
+          : 'Rincian perhitungan bisyaroh / fee Anda yang ditetapkan oleh Admin (hanya lihat).';
+      }
+
+      if (summaryWrap) {
+        const totalAll = filteredRows.reduce((sum, r) => sum + calculateBisyarohTotal(r), 0);
+        const totalPaid = filteredRows
+          .filter(r => r.status === 'Sudah Dibayarkan')
+          .reduce((sum, r) => sum + calculateBisyarohTotal(r), 0);
+        const totalPending = Math.max(0, totalAll - totalPaid);
+
+        summaryWrap.innerHTML = `
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5">
+            <div class="text-xs font-semibold text-indigo-700">Total Bisyaroh Jum'at Berkah</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-0.5">${formatRupiah(totalAll)}</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-100 p-3.5">
+            <div class="text-xs font-semibold text-teal-700">Sudah Dibayarkan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-teal-900 mt-0.5">${formatRupiah(totalPaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5">
+            <div class="text-xs font-semibold text-amber-700">Belum Dibayarkan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-amber-900 mt-0.5">${formatRupiah(totalPending)}</div>
+          </div>
+        `;
+      }
+
+      if (memberRecapWrap) {
+        const recapRows = getBisyarohMemberRecapRows(filteredRows);
+        if (!recapRows.length) {
+          memberRecapWrap.innerHTML = `<p class="p-3.5 text-xs text-slate-500">Belum ada rekapan per nama mahasiswa untuk Bisyaroh Jum'at Berkah.</p>`;
+        } else {
+          const grandSessions = recapRows.reduce((s, r) => s + r.totalSessions, 0);
+          const grandPaid = recapRows.reduce((s, r) => s + r.totalPaid, 0);
+          const grandPending = recapRows.reduce((s, r) => s + r.totalPending, 0);
+          const grandAll = recapRows.reduce((s, r) => s + r.totalAll, 0);
+
+          memberRecapWrap.innerHTML = `
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Nama Mahasiswa & NIM</th>
+                  <th class="py-2.5 px-3">Kampus</th>
+                  <th class="py-2.5 px-3 text-center">Total Sesi</th>
+                  <th class="py-2.5 px-3 text-right">Sudah Dibayar</th>
+                  <th class="py-2.5 px-3 text-right">Belum Dibayar</th>
+                  <th class="py-2.5 px-3 text-right">Total Otomatis</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${recapRows.map(rec => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-3">
+                      <div class="font-extrabold text-slate-900">${escapeHtml(rec.member.name)}</div>
+                      <div class="text-[11px] text-slate-500">NIM: ${escapeHtml(rec.member.nim)} • ${rec.entryCount} catatan</div>
+                    </td>
+                    <td class="py-2.5 px-3 font-semibold text-indigo-800">${escapeHtml(getCampusDisplayLabel(rec.campus))}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-800">${rec.totalSessions} sesi</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-teal-700">${formatRupiah(rec.totalPaid)}</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-amber-700">${formatRupiah(rec.totalPending)}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold text-indigo-950">${formatRupiah(rec.totalAll)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-slate-200 bg-indigo-50/60 font-extrabold text-slate-950">
+                  <td colspan="2" class="py-2.5 px-3 uppercase">Total Keseluruhan (${recapRows.length} Mahasiswa)</td>
+                  <td class="py-2.5 px-3 text-center">${grandSessions} sesi</td>
+                  <td class="py-2.5 px-3 text-right text-teal-800">${formatRupiah(grandPaid)}</td>
+                  <td class="py-2.5 px-3 text-right text-amber-800">${formatRupiah(grandPending)}</td>
+                  <td class="py-2.5 px-3 text-right text-indigo-950">${formatRupiah(grandAll)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          `;
+        }
+      }
+
+      if (!tableWrap) return;
+      if (!filteredRows.length) {
+        tableWrap.innerHTML = `<p class="text-xs text-slate-500 py-2">Belum ada data perhitungan bisyaroh / fee yang tercatat.</p>`;
+        return;
+      }
+
+      tableWrap.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+              <th class="py-2.5 px-3">Tanggal</th>
+              <th class="py-2.5 px-3">Penerima & Kampus</th>
+              <th class="py-2.5 px-3">Keterangan</th>
+              <th class="py-2.5 px-3 text-right">Perhitungan</th>
+              <th class="py-2.5 px-3 text-right">Total Bersih</th>
+              <th class="py-2.5 px-3">Status</th>
+              ${isAdmin ? '<th class="py-2.5 px-3 text-right">Aksi (Admin)</th>' : ''}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${filteredRows.map(r => {
+              const m = state.members.find(x => x.id === r.memberId) || { name: 'Anggota', nim: '-', role: 'user', campus: r.campus || 'pusat' };
+              const itemCampus = normalizeCampusKey(r.campus || m.campus);
+              const sessions = Math.max(1, Number(r.sessions || 1));
+              const rate = Math.max(0, Number(r.rate || 0));
+              const deduction = Math.max(0, Number(r.deduction || 0));
+              const net = calculateBisyarohTotal(r);
+              const isPaid = r.status === 'Sudah Dibayarkan';
+              const calcFormula = deduction > 0
+                ? `(${sessions} × ${formatRupiah(rate)}) - ${formatRupiah(deduction)}`
+                : `${sessions} × ${formatRupiah(rate)}`;
+              return `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(r.date)}</td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-extrabold text-slate-900">${escapeHtml(m.name)} <span class="text-[10px] uppercase font-bold text-slate-500">(${m.role === 'bph' ? 'BPH' : 'User'})</span></div>
+                    <div class="text-[11px] text-indigo-700 font-semibold">${escapeHtml(m.nim)} • ${escapeHtml(getCampusDisplayLabel(itemCampus))}</div>
+                  </td>
+                  <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(r.title)}</td>
+                  <td class="py-2.5 px-3 text-right text-slate-600 whitespace-nowrap">${escapeHtml(calcFormula)}</td>
+                  <td class="py-2.5 px-3 text-right font-extrabold text-slate-950 whitespace-nowrap">${formatRupiah(net)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2.5 py-0.5 rounded-full font-bold ${isPaid ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">
+                      ${escapeHtml(r.status || 'Belum Dibayarkan')}
+                    </span>
+                  </td>
+                  ${isAdmin ? `
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                      <button type="button" onclick="toggleBisyarohStatus('${r.id}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold mr-1">
+                        ${isPaid ? 'Batal Lunas' : 'Bayarkan'}
+                      </button>
+                      <button type="button" onclick="openBisyarohModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold mr-1">
+                        Edit
+                      </button>
+                      <button type="button" onclick="deleteBisyaroh('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
+                        Hapus
+                      </button>
+                    </td>
+                  ` : ''}
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    onEl('bisyaroh-create-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin') {
+        showToast('Hanya Admin yang dapat menambahkan perhitungan bisyaroh / fee.');
+        return;
+      }
+      const memberId = document.getElementById('bis-member-select')?.value;
+      const title = document.getElementById('bis-title')?.value.trim();
+      const date = document.getElementById('bis-date')?.value;
+      const sessions = Math.max(1, parseInt(document.getElementById('bis-sessions')?.value, 10) || 1);
+      const rate = Math.max(0, parseInt(document.getElementById('bis-rate')?.value, 10) || 0);
+      const deduction = Math.max(0, parseInt(document.getElementById('bis-deduction')?.value, 10) || 0);
+      if (!memberId || !title || !date) {
+        showToast('Lengkapi penerima, keterangan, dan tanggal bisyaroh.');
+        return;
+      }
+      const targetMember = state.members.find(m => m.id === memberId);
+      const campus = normalizeCampusKey(targetMember?.campus || 'pusat');
+      if (!Array.isArray(state.bisyaroh)) state.bisyaroh = [];
+
+      state.bisyaroh.unshift({
+        id: 'bis_' + Date.now(),
+        memberId,
+        campus,
+        date,
+        title,
+        sessions,
+        rate,
+        deduction,
+        status: 'Belum Dibayarkan'
+      });
+      saveState();
+      document.getElementById('bis-title').value = '';
+      document.getElementById('bis-sessions').value = '1';
+      document.getElementById('bis-deduction').value = '0';
+      updateBisyarohCreatePreview();
+      renderBisyaroh();
+      showToast('Perhitungan bisyaroh / fee berhasil disimpan.');
+    });
+
+    function toggleBisyarohStatus(id) {
+      if (session.role !== 'admin') return;
+      const item = (state.bisyaroh || []).find(b => b.id === id);
+      if (!item) return;
+      item.status = item.status === 'Sudah Dibayarkan' ? 'Belum Dibayarkan' : 'Sudah Dibayarkan';
+      saveState();
+      renderBisyaroh();
+      showToast(`Status bisyaroh diubah menjadi ${item.status}.`);
+    }
+
+    function openBisyarohModal(id) {
+      if (session.role !== 'admin') {
+        showToast('Hanya Admin yang dapat mengedit bisyaroh / fee.');
+        return;
+      }
+      const item = (state.bisyaroh || []).find(b => b.id === id);
+      if (!item) return;
+      populateBisyarohMemberSelects();
+      document.getElementById('edit-bis-id').value = item.id;
+      document.getElementById('edit-bis-member').value = item.memberId;
+      document.getElementById('edit-bis-title').value = item.title || '';
+      document.getElementById('edit-bis-date').value = item.date || '';
+      document.getElementById('edit-bis-status').value = item.status || 'Belum Dibayarkan';
+      document.getElementById('edit-bis-sessions').value = String(Math.max(1, Number(item.sessions || 1)));
+      document.getElementById('edit-bis-rate').value = String(Math.max(0, Number(item.rate || 0)));
+      document.getElementById('edit-bis-deduction').value = String(Math.max(0, Number(item.deduction || 0)));
+      updateBisyarohEditPreview();
+      const modal = document.getElementById('bisyaroh-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBisyarohModal() {
+      const modal = document.getElementById('bisyaroh-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    onEl('bisyaroh-edit-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin') return;
+      const id = document.getElementById('edit-bis-id')?.value;
+      const item = (state.bisyaroh || []).find(b => b.id === id);
+      if (!item) return;
+      const nextMemberId = document.getElementById('edit-bis-member')?.value || item.memberId;
+      const targetMember = state.members.find(m => m.id === nextMemberId);
+
+      item.memberId = nextMemberId;
+      item.campus = normalizeCampusKey(targetMember?.campus || item.campus);
+      item.title = document.getElementById('edit-bis-title')?.value.trim() || item.title;
+      item.date = document.getElementById('edit-bis-date')?.value || item.date;
+      item.status = document.getElementById('edit-bis-status')?.value || item.status;
+      item.sessions = Math.max(1, parseInt(document.getElementById('edit-bis-sessions')?.value, 10) || 1);
+      item.rate = Math.max(0, parseInt(document.getElementById('edit-bis-rate')?.value, 10) || 0);
+      item.deduction = Math.max(0, parseInt(document.getElementById('edit-bis-deduction')?.value, 10) || 0);
+      saveState();
+      closeBisyarohModal();
+      renderBisyaroh();
+      showToast('Perhitungan bisyaroh / fee diperbarui.');
+    });
+
+    function deleteBisyaroh(id) {
+      if (session.role !== 'admin') return;
+      state.bisyaroh = (state.bisyaroh || []).filter(b => b.id !== id);
+      saveState();
+      renderBisyaroh();
+      showToast('Data bisyaroh / fee dihapus.');
+    }
+
+    function getBisyarohMemberRecapRows(filteredItems) {
+      const byMember = new Map();
+      (filteredItems || []).forEach(item => {
+        const m = state.members.find(x => x.id === item.memberId) || {
+          id: item.memberId || 'unknown',
+          name: 'Mahasiswa',
+          nim: '-',
+          campus: item.campus || 'pusat'
+        };
+        const net = calculateBisyarohTotal(item);
+        const sessions = Math.max(1, Number(item.sessions || 1));
+        const isPaid = item.status === 'Sudah Dibayarkan';
+        const key = m.id;
+
+        if (!byMember.has(key)) {
+          byMember.set(key, {
+            member: m,
+            campus: normalizeCampusKey(item.campus || m.campus || 'pusat'),
+            entryCount: 0,
+            totalSessions: 0,
+            totalPaid: 0,
+            totalPending: 0,
+            totalAll: 0
+          });
+        }
+        const rec = byMember.get(key);
+        rec.entryCount += 1;
+        rec.totalSessions += sessions;
+        rec.totalAll += net;
+        if (isPaid) {
+          rec.totalPaid += net;
+        } else {
+          rec.totalPending += net;
+        }
+      });
+      return Array.from(byMember.values()).sort((a, b) => a.member.name.localeCompare(b.member.name));
+    }
+
+    function downloadBisyarohPerMemberPdf() {
+      const isAdmin = session.role === 'admin';
+      const records = (state.bisyaroh || []).filter(item => {
+        const m = state.members.find(x => x.id === item.memberId);
+        const itemCampus = normalizeCampusKey(item.campus || m?.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohCampusFilter === 'all' || itemCampus === bisyarohCampusFilter;
+        }
+        return item.memberId === session.memberId;
+      });
+      const recapRows = getBisyarohMemberRecapRows(records);
+      const rows = recapRows.map(rec =>
+        `${rec.member.nim} | ${rec.member.name} | ${getCampusDisplayLabel(rec.campus)} | ${rec.totalSessions} sesi | ${formatRupiah(rec.totalPaid)} | ${formatRupiah(rec.totalPending)} | ${formatRupiah(rec.totalAll)}`
+      );
+      if (recapRows.length) {
+        const grandAll = recapRows.reduce((s, r) => s + r.totalAll, 0);
+        const grandPaid = recapRows.reduce((s, r) => s + r.totalPaid, 0);
+        const grandPending = recapRows.reduce((s, r) => s + r.totalPending, 0);
+        rows.push(`TOTAL | ${recapRows.length} Mahasiswa | Semua | - | ${formatRupiah(grandPaid)} | ${formatRupiah(grandPending)} | ${formatRupiah(grandAll)}`);
+      }
+      const cols = ['NIM', 'Nama Mahasiswa', 'Kampus', 'Sesi', 'Sudah Dibayar', 'Belum Dibayar', 'Total Otomatis'];
+      const blob = generateSimplePdfBlob(
+        'Rekapan per Nama Mahasiswa - Bisyaroh Jum\'at Berkah',
+        rows.length ? rows : ['- | Belum ada data | - | 0 | Rp0 | Rp0 | Rp0'],
+        cols
+      );
+      triggerDownloadBlob(blob, 'rekap-per-nama-bisyaroh-jumat-berkah.pdf');
+      showToast('PDF Rekapan per Nama Bisyaroh Jum\'at Berkah diunduh.');
+    }
+
+    function downloadBisyarohPdf() {
+      const isAdmin = session.role === 'admin';
+      const records = (state.bisyaroh || []).filter(item => {
+        const m = state.members.find(x => x.id === item.memberId);
+        const itemCampus = normalizeCampusKey(item.campus || m?.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohCampusFilter === 'all' || itemCampus === bisyarohCampusFilter;
+        }
+        return item.memberId === session.memberId;
+      });
+      const rows = records.map(r => {
+        const m = state.members.find(x => x.id === r.memberId) || { name: '-', campus: r.campus || 'pusat' };
+        const net = calculateBisyarohTotal(r);
+        return `${r.date} | ${m.name} | ${getCampusDisplayLabel(r.campus || m.campus)} | ${r.title} | ${r.sessions}x ${formatRupiah(r.rate)} | ${formatRupiah(net)} | ${r.status}`;
+      });
+      const cols = ['Tanggal', 'Penerima', 'Kampus', 'Keterangan', 'Rincian', 'Total Bersih', 'Status'];
+      const blob = generateSimplePdfBlob(
+        'Rekapitulasi Bisyaroh Jum\'at Berkah UPZ UNPAM',
+        rows.length ? rows : ['- | Belum ada data Bisyaroh Jum\'at Berkah | - | - | - | Rp0 | -'],
+        cols
+      );
+      triggerDownloadBlob(blob, 'rekap-bisyaroh-jumat-berkah-upz.pdf');
+      showToast('PDF Bisyaroh Jum\'at Berkah diunduh.');
+    }
+
+    function calculateBisyarohKelompokShare(grossTotal, memberCount) {
+      const gross = Math.max(0, Number(grossTotal) || 0);
+      const tenPercent = Math.round(gross * 0.10);
+      const count = Math.max(0, Number(memberCount) || 0);
+      const perPerson = count > 0 ? Math.round(tenPercent / count) : 0;
+      return { gross, tenPercent, count, perPerson };
+    }
+
+    function setBisyarohKelompokCampusFilter(filterKey) {
+      bisyarohKelompokCampusFilter = filterKey === 'pusat' || filterKey === 'serang' ? filterKey : 'all';
+      const tabAll = document.getElementById('biskel-tab-all');
+      const tabPusat = document.getElementById('biskel-tab-pusat');
+      const tabSerang = document.getElementById('biskel-tab-serang');
+      const activeBtn = 'px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition';
+      const idleBtn = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition';
+      if (tabAll) tabAll.className = bisyarohKelompokCampusFilter === 'all' ? activeBtn : idleBtn;
+      if (tabPusat) tabPusat.className = bisyarohKelompokCampusFilter === 'pusat' ? activeBtn : idleBtn;
+      if (tabSerang) tabSerang.className = bisyarohKelompokCampusFilter === 'serang' ? activeBtn : idleBtn;
+      renderBisyarohKelompok();
+    }
+
+    function buildMemberCheckboxCardsHtml(members, inputName, selectedIds, onChangeFnName) {
+      if (!members.length) {
+        return `<p class="text-xs text-slate-500 col-span-full">Belum ada mahasiswa/BPH terdaftar pada kampus ini.</p>`;
+      }
+      const selectedSet = new Set(Array.isArray(selectedIds) ? selectedIds : []);
+      return members.map(m => {
+        const isChecked = selectedSet.has(m.id) ? 'checked' : '';
+        const roleTag = m.role === 'bph' ? 'BPH' : 'User';
+        const campusTag = normalizeCampusKey(m.campus) === 'serang' ? 'Serang' : 'Pusat';
+        return `
+          <label class="flex items-center gap-2.5 rounded-xl bg-white border border-slate-200/90 hover:border-indigo-400 px-3 py-2 cursor-pointer text-xs transition select-none">
+            <input type="checkbox" name="${inputName}" value="${escapeHtml(m.id)}" ${isChecked} onchange="${onChangeFnName}()" class="rounded text-indigo-700 focus:ring-indigo-500 h-4 w-4" />
+            <div class="min-w-0 flex-1">
+              <div class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</div>
+              <div class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtml(m.nim)} • ${roleTag} • ${campusTag}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function populateBisyarohKelompokMemberCheckboxes(preselectedIds = null) {
+      const grid = document.getElementById('biskel-members-checkbox-grid');
+      if (!grid) return;
+      const previouslyChecked = Array.isArray(preselectedIds)
+        ? preselectedIds
+        : Array.from(document.querySelectorAll('input[name="biskel-member-chk"]:checked')).map(c => c.value);
+      const campusScope = document.getElementById('biskel-campus')?.value || 'pusat';
+      const eligible = state.members.filter(m => {
+        if (m.role === 'admin') return false;
+        if (campusScope === 'all') return true;
+        return normalizeCampusKey(m.campus) === normalizeCampusKey(campusScope);
+      });
+      grid.innerHTML = buildMemberCheckboxCardsHtml(
+        eligible,
+        'biskel-member-chk',
+        previouslyChecked,
+        'updateBisyarohKelompokCreatePreview'
+      );
+      updateBisyarohKelompokCreatePreview();
+    }
+
+    function populateEditBisyarohKelompokMembers(preselectedIds = null) {
+      const grid = document.getElementById('edit-biskel-members-checkbox-grid');
+      if (!grid) return;
+      const previouslyChecked = Array.isArray(preselectedIds)
+        ? preselectedIds
+        : Array.from(document.querySelectorAll('input[name="edit-biskel-member-chk"]:checked')).map(c => c.value);
+      const campusScope = document.getElementById('edit-biskel-campus')?.value || 'pusat';
+      const eligible = state.members.filter(m => {
+        if (m.role === 'admin') return false;
+        if (campusScope === 'all') return true;
+        return normalizeCampusKey(m.campus) === normalizeCampusKey(campusScope);
+      });
+      grid.innerHTML = buildMemberCheckboxCardsHtml(
+        eligible,
+        'edit-biskel-member-chk',
+        previouslyChecked,
+        'updateBisyarohKelompokEditPreview'
+      );
+      updateBisyarohKelompokEditPreview();
+    }
+
+    function toggleAllBisyarohKelompokMembers(mode, checkedState) {
+      const inputName = mode === 'edit' ? 'edit-biskel-member-chk' : 'biskel-member-chk';
+      document.querySelectorAll(`input[name="${inputName}"]`).forEach(chk => {
+        chk.checked = Boolean(checkedState);
+      });
+      if (mode === 'edit') {
+        updateBisyarohKelompokEditPreview();
+      } else {
+        updateBisyarohKelompokCreatePreview();
+      }
+    }
+
+    function updateBisyarohKelompokCreatePreview() {
+      const gross = Math.max(0, parseInt(document.getElementById('biskel-gross-total')?.value, 10) || 0);
+      const checked = Array.from(document.querySelectorAll('input[name="biskel-member-chk"]:checked'));
+      const calc = calculateBisyarohKelompokShare(gross, checked.length);
+
+      const badge = document.getElementById('biskel-selected-count-badge');
+      const tenEl = document.getElementById('biskel-preview-ten-percent');
+      const cntEl = document.getElementById('biskel-preview-member-count');
+      const perEl = document.getElementById('biskel-preview-per-person');
+
+      if (badge) badge.textContent = `${calc.count} orang dipilih`;
+      if (tenEl) tenEl.textContent = formatRupiah(calc.tenPercent);
+      if (cntEl) cntEl.textContent = `${calc.count} orang`;
+      if (perEl) perEl.textContent = `${formatRupiah(calc.perPerson)} / orang`;
+    }
+
+    function updateBisyarohKelompokEditPreview() {
+      const gross = Math.max(0, parseInt(document.getElementById('edit-biskel-gross-total')?.value, 10) || 0);
+      const checked = Array.from(document.querySelectorAll('input[name="edit-biskel-member-chk"]:checked'));
+      const calc = calculateBisyarohKelompokShare(gross, checked.length);
+
+      const cntBadge = document.getElementById('edit-biskel-selected-count');
+      const tenEl = document.getElementById('edit-biskel-ten-percent');
+      const cntEl = document.getElementById('edit-biskel-member-count');
+      const perEl = document.getElementById('edit-biskel-per-person');
+
+      if (cntBadge) cntBadge.textContent = String(calc.count);
+      if (tenEl) tenEl.textContent = formatRupiah(calc.tenPercent);
+      if (cntEl) cntEl.textContent = `${calc.count} orang`;
+      if (perEl) perEl.textContent = `${formatRupiah(calc.perPerson)} / orang`;
+    }
+
+    function renderBisyarohKelompok() {
+      if (!Array.isArray(state.bisyarohKelompok)) {
+        state.bisyarohKelompok = [];
+      }
+      const isAdmin = session.role === 'admin';
+      const creatorBox = document.getElementById('admin-bisyaroh-kelompok-creator');
+      const adminTabs = document.getElementById('biskel-admin-campus-tabs');
+      const summaryWrap = document.getElementById('bisyaroh-kelompok-summary-cards');
+      const memberRecapWrap = document.getElementById('bisyaroh-kelompok-member-recap-wrap');
+      const cardsWrap = document.getElementById('bisyaroh-kelompok-cards-wrap');
+      const listDesc = document.getElementById('bisyaroh-kelompok-list-desc');
+      const dateInput = document.getElementById('biskel-date');
+
+      if (creatorBox) {
+        creatorBox.classList.toggle('hidden', !isAdmin);
+      }
+      if (isAdmin) {
+        populateBisyarohKelompokMemberCheckboxes();
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      if (adminTabs) {
+        adminTabs.classList.toggle('hidden', !isAdmin);
+        adminTabs.classList.toggle('flex', isAdmin);
+      }
+
+      const filteredGroups = state.bisyarohKelompok.filter(grp => {
+        const campusKey = grp.campus === 'all' ? 'all' : normalizeCampusKey(grp.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohKelompokCampusFilter === 'all' || campusKey === 'all' || campusKey === bisyarohKelompokCampusFilter;
+        }
+        return Array.isArray(grp.memberIds) && grp.memberIds.includes(session.memberId);
+      });
+
+      if (listDesc) {
+        listDesc.textContent = isAdmin
+          ? 'Admin dapat memilih anggota per kelompok; total dana otomatis diambil 10% lalu dibagi rata sesuai jumlah anggota.'
+          : 'Daftar pembagian Bisyaroh Kelompok (10% ÷ jumlah anggota) di mana Anda terdaftar sebagai anggota.';
+      }
+
+      if (summaryWrap) {
+        const totalTenPercentAll = filteredGroups.reduce((sum, g) => {
+          const calc = calculateBisyarohKelompokShare(g.grossTotal, (g.memberIds || []).length);
+          return sum + calc.tenPercent;
+        }, 0);
+        const totalTenPercentPaid = filteredGroups
+          .filter(g => g.status === 'Sudah Dibayarkan')
+          .reduce((sum, g) => {
+            const calc = calculateBisyarohKelompokShare(g.grossTotal, (g.memberIds || []).length);
+            return sum + calc.tenPercent;
+          }, 0);
+        const totalMyShare = !isAdmin
+          ? filteredGroups.reduce((sum, g) => {
+              const calc = calculateBisyarohKelompokShare(g.grossTotal, (g.memberIds || []).length);
+              return sum + calc.perPerson;
+            }, 0)
+          : Math.max(0, totalTenPercentAll - totalTenPercentPaid);
+
+        summaryWrap.innerHTML = `
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5">
+            <div class="text-xs font-semibold text-indigo-700">Total Alokasi 10% Kelompok</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-0.5">${formatRupiah(totalTenPercentAll)}</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-100 p-3.5">
+            <div class="text-xs font-semibold text-teal-700">Sudah Dibayarkan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-teal-900 mt-0.5">${formatRupiah(totalTenPercentPaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5">
+            <div class="text-xs font-semibold text-amber-700">${isAdmin ? 'Belum Dibayarkan' : 'Total Bagian Saya'}</div>
+            <div class="text-lg sm:text-xl font-extrabold text-amber-900 mt-0.5">${formatRupiah(totalMyShare)}</div>
+          </div>
+        `;
+      }
+
+      if (memberRecapWrap) {
+        const recapRows = getBisyarohKelompokMemberRecapRows(filteredGroups, isAdmin);
+        if (!recapRows.length) {
+          memberRecapWrap.innerHTML = `<p class="p-3.5 text-xs text-slate-500">Belum ada rekapan per nama mahasiswa untuk Bisyaroh Kelompok (10%).</p>`;
+        } else {
+          const grandPaid = recapRows.reduce((s, r) => s + r.totalPaid, 0);
+          const grandPending = recapRows.reduce((s, r) => s + r.totalPending, 0);
+          const grandAll = recapRows.reduce((s, r) => s + r.totalAll, 0);
+
+          memberRecapWrap.innerHTML = `
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Nama Mahasiswa & NIM</th>
+                  <th class="py-2.5 px-3">Kampus</th>
+                  <th class="py-2.5 px-3">Keikutsertaan Kelompok</th>
+                  <th class="py-2.5 px-3 text-right">Sudah Dibayar</th>
+                  <th class="py-2.5 px-3 text-right">Belum Dibayar</th>
+                  <th class="py-2.5 px-3 text-right">Total 10% Diterima</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${recapRows.map(rec => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-3">
+                      <div class="font-extrabold text-slate-900">${escapeHtml(rec.member.name)}</div>
+                      <div class="text-[11px] text-slate-500">NIM: ${escapeHtml(rec.member.nim)}</div>
+                    </td>
+                    <td class="py-2.5 px-3 font-semibold text-indigo-800">${escapeHtml(getCampusDisplayLabel(rec.campus))}</td>
+                    <td class="py-2.5 px-3 text-slate-700">
+                      <span class="font-bold text-slate-900">${rec.groupCount} kelompok</span>
+                      <div class="text-[11px] text-slate-500 truncate max-w-xs">${escapeHtml(rec.groupNames.join(', '))}</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-bold text-teal-700">${formatRupiah(rec.totalPaid)}</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-amber-700">${formatRupiah(rec.totalPending)}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold text-teal-950">${formatRupiah(rec.totalAll)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-slate-200 bg-teal-50/60 font-extrabold text-slate-950">
+                  <td colspan="3" class="py-2.5 px-3 uppercase">Total Keseluruhan (${recapRows.length} Mahasiswa)</td>
+                  <td class="py-2.5 px-3 text-right text-teal-800">${formatRupiah(grandPaid)}</td>
+                  <td class="py-2.5 px-3 text-right text-amber-800">${formatRupiah(grandPending)}</td>
+                  <td class="py-2.5 px-3 text-right text-teal-950">${formatRupiah(grandAll)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          `;
+        }
+      }
+
+      if (!cardsWrap) return;
+      if (!filteredGroups.length) {
+        cardsWrap.innerHTML = `<p class="text-xs text-slate-500 py-2">Belum ada data Bisyaroh Kelompok yang tercatat.</p>`;
+        return;
+      }
+
+      cardsWrap.innerHTML = filteredGroups.map(grp => {
+        const ids = Array.isArray(grp.memberIds) ? grp.memberIds : [];
+        const calc = calculateBisyarohKelompokShare(grp.grossTotal, ids.length);
+        const isPaid = grp.status === 'Sudah Dibayarkan';
+        const campusLabel = grp.campus === 'all' ? 'Semua Kampus (Pusat & Serang)' : getCampusDisplayLabel(grp.campus);
+        const resolvedMembers = ids.map(id => state.members.find(m => m.id === id) || { id, name: 'Mahasiswa', nim: '-' });
+
+        return `
+          <div class="rounded-3xl border ${isPaid ? 'border-teal-200 bg-teal-50/30' : 'border-slate-200/90 bg-white'} p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold text-indigo-700">${escapeHtml(grp.date)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800">${escapeHtml(campusLabel)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isPaid ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(grp.status || 'Belum Dibayarkan')}</span>
+                </div>
+                <h5 class="text-base font-extrabold text-slate-900">${escapeHtml(grp.groupName)}</h5>
+              </div>
+              ${isAdmin ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="toggleBisyarohKelompokStatus('${grp.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold">
+                    ${isPaid ? 'Batal Lunas' : 'Bayarkan'}
+                  </button>
+                  <button type="button" onclick="openBisyarohKelompokModal('${grp.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">
+                    Edit
+                  </button>
+                  <button type="button" onclick="deleteBisyarohKelompok('${grp.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+                    Hapus
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Rincian Perhitungan (Total × 10%) ÷ Jumlah Mahasiswa -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <span class="text-slate-500 block">Total Dana</span>
+                  <span class="font-extrabold text-slate-900">${formatRupiah(calc.gross)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">1. Hasil Total × 10%</span>
+                  <span class="font-extrabold text-indigo-800">${formatRupiah(calc.tenPercent)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">2. Jumlah Mahasiswa</span>
+                  <span class="font-extrabold text-slate-900">${calc.count} orang</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">3. Hasil Akhir / Mahasiswa</span>
+                  <span class="font-extrabold text-teal-800">${formatRupiah(calc.perPerson)}</span>
+                </div>
+              </div>
+              <div class="pt-1.5 border-t border-slate-200/80 text-[11px] font-semibold text-slate-600">
+                Rumus: <span class="text-slate-800">(${formatRupiah(calc.gross)} × 10% = ${formatRupiah(calc.tenPercent)}) ÷ ${calc.count} mahasiswa =</span> <span class="font-extrabold text-teal-800">${formatRupiah(calc.perPerson)} / mahasiswa</span>
+              </div>
+            </div>
+
+            <!-- Daftar Anggota Kelompok & Nominal Masing-Masing -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Anggota Kelompok (${calc.count} Orang):</div>
+              <div class="flex flex-wrap gap-2">
+                ${resolvedMembers.map(m => `
+                  <div class="inline-flex items-center gap-2 rounded-xl border ${m.id === session.memberId ? 'border-teal-400 bg-teal-50' : 'border-slate-200 bg-slate-50'} px-3 py-1.5 text-xs">
+                    <span class="font-bold text-slate-900">${escapeHtml(m.name)}</span>
+                    <span class="font-extrabold text-teal-800">→ ${formatRupiah(calc.perPerson)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    onEl('bisyaroh-kelompok-create-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin') {
+        showToast('Hanya Admin yang dapat membuat Bisyaroh Kelompok.');
+        return;
+      }
+      const groupName = document.getElementById('biskel-group-name')?.value.trim();
+      const campusRaw = document.getElementById('biskel-campus')?.value || 'pusat';
+      const campus = campusRaw === 'all' ? 'all' : normalizeCampusKey(campusRaw);
+      const date = document.getElementById('biskel-date')?.value;
+      const grossTotal = Math.max(0, parseInt(document.getElementById('biskel-gross-total')?.value, 10) || 0);
+      const memberIds = Array.from(document.querySelectorAll('input[name="biskel-member-chk"]:checked')).map(c => c.value);
+
+      if (!groupName || !date) {
+        showToast('Lengkapi nama kelompok dan tanggal.');
+        return;
+      }
+      if (!memberIds.length) {
+        showToast('Klik minimal 1 mahasiswa anggota kelompok terlebih dahulu.');
+        return;
+      }
+
+      if (!Array.isArray(state.bisyarohKelompok)) state.bisyarohKelompok = [];
+      state.bisyarohKelompok.unshift({
+        id: 'biskel_' + Date.now(),
+        groupName,
+        campus,
+        date,
+        grossTotal,
+        memberIds,
+        status: 'Belum Dibayarkan'
+      });
+      saveState();
+      document.getElementById('biskel-group-name').value = '';
+      toggleAllBisyarohKelompokMembers('create', false);
+      renderBisyarohKelompok();
+      const calc = calculateBisyarohKelompokShare(grossTotal, memberIds.length);
+      showToast(`Bisyaroh Kelompok disimpan (${calc.count} orang × ${formatRupiah(calc.perPerson)}).`);
+    });
+
+    function toggleBisyarohKelompokStatus(id) {
+      if (session.role !== 'admin') return;
+      const item = (state.bisyarohKelompok || []).find(g => g.id === id);
+      if (!item) return;
+      item.status = item.status === 'Sudah Dibayarkan' ? 'Belum Dibayarkan' : 'Sudah Dibayarkan';
+      saveState();
+      renderBisyarohKelompok();
+      showToast(`Status Bisyaroh Kelompok diubah menjadi ${item.status}.`);
+    }
+
+    function openBisyarohKelompokModal(id) {
+      if (session.role !== 'admin') return;
+      const item = (state.bisyarohKelompok || []).find(g => g.id === id);
+      if (!item) return;
+      document.getElementById('edit-biskel-id').value = item.id;
+      document.getElementById('edit-biskel-group-name').value = item.groupName || '';
+      document.getElementById('edit-biskel-campus').value = item.campus === 'all' ? 'all' : normalizeCampusKey(item.campus || 'pusat');
+      document.getElementById('edit-biskel-date').value = item.date || '';
+      document.getElementById('edit-biskel-gross-total').value = String(Math.max(0, Number(item.grossTotal || 0)));
+      document.getElementById('edit-biskel-status').value = item.status || 'Belum Dibayarkan';
+      populateEditBisyarohKelompokMembers(item.memberIds || []);
+      const modal = document.getElementById('bisyaroh-kelompok-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBisyarohKelompokModal() {
+      const modal = document.getElementById('bisyaroh-kelompok-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    onEl('bisyaroh-kelompok-edit-form', 'submit', function (e) {
+      e.preventDefault();
+      if (session.role !== 'admin') return;
+      const id = document.getElementById('edit-biskel-id')?.value;
+      const item = (state.bisyarohKelompok || []).find(g => g.id === id);
+      if (!item) return;
+      const memberIds = Array.from(document.querySelectorAll('input[name="edit-biskel-member-chk"]:checked')).map(c => c.value);
+      if (!memberIds.length) {
+        showToast('Pilih minimal 1 mahasiswa anggota kelompok.');
+        return;
+      }
+      const campusRaw = document.getElementById('edit-biskel-campus')?.value || 'pusat';
+      item.groupName = document.getElementById('edit-biskel-group-name')?.value.trim() || item.groupName;
+      item.campus = campusRaw === 'all' ? 'all' : normalizeCampusKey(campusRaw);
+      item.date = document.getElementById('edit-biskel-date')?.value || item.date;
+      item.grossTotal = Math.max(0, parseInt(document.getElementById('edit-biskel-gross-total')?.value, 10) || 0);
+      item.status = document.getElementById('edit-biskel-status')?.value || item.status;
+      item.memberIds = memberIds;
+      saveState();
+      closeBisyarohKelompokModal();
+      renderBisyarohKelompok();
+      showToast('Bisyaroh Kelompok diperbarui.');
+    });
+
+    function deleteBisyarohKelompok(id) {
+      if (session.role !== 'admin') return;
+      state.bisyarohKelompok = (state.bisyarohKelompok || []).filter(g => g.id !== id);
+      saveState();
+      renderBisyarohKelompok();
+      showToast('Data Bisyaroh Kelompok dihapus.');
+    }
+
+    function getBisyarohKelompokMemberRecapRows(groups, isAdminView = true) {
+      const byMember = new Map();
+      (groups || []).forEach(grp => {
+        const ids = Array.isArray(grp.memberIds) ? grp.memberIds : [];
+        const calc = calculateBisyarohKelompokShare(grp.grossTotal, ids.length);
+        const isPaid = grp.status === 'Sudah Dibayarkan';
+
+        ids.forEach(id => {
+          if (!isAdminView && id !== session.memberId) return;
+          const m = state.members.find(x => x.id === id) || {
+            id,
+            name: 'Mahasiswa',
+            nim: '-',
+            campus: grp.campus === 'all' ? 'pusat' : (grp.campus || 'pusat')
+          };
+          if (!byMember.has(id)) {
+            byMember.set(id, {
+              member: m,
+              campus: normalizeCampusKey(m.campus || 'pusat'),
+              groupCount: 0,
+              groupNames: [],
+              totalPaid: 0,
+              totalPending: 0,
+              totalAll: 0
+            });
+          }
+          const rec = byMember.get(id);
+          rec.groupCount += 1;
+          rec.groupNames.push(`${grp.groupName} (${formatRupiah(calc.perPerson)})`);
+          rec.totalAll += calc.perPerson;
+          if (isPaid) {
+            rec.totalPaid += calc.perPerson;
+          } else {
+            rec.totalPending += calc.perPerson;
+          }
+        });
+      });
+      return Array.from(byMember.values()).sort((a, b) => a.member.name.localeCompare(b.member.name));
+    }
+
+    function downloadBisyarohKelompokPerMemberPdf() {
+      const isAdmin = session.role === 'admin';
+      const groups = (state.bisyarohKelompok || []).filter(grp => {
+        const campusKey = grp.campus === 'all' ? 'all' : normalizeCampusKey(grp.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohKelompokCampusFilter === 'all' || campusKey === 'all' || campusKey === bisyarohKelompokCampusFilter;
+        }
+        return Array.isArray(grp.memberIds) && grp.memberIds.includes(session.memberId);
+      });
+      const recapRows = getBisyarohKelompokMemberRecapRows(groups, isAdmin);
+      const rows = recapRows.map(rec =>
+        `${rec.member.nim} | ${rec.member.name} | ${getCampusDisplayLabel(rec.campus)} | ${rec.groupCount} klp | ${formatRupiah(rec.totalPaid)} | ${formatRupiah(rec.totalPending)} | ${formatRupiah(rec.totalAll)}`
+      );
+      if (recapRows.length) {
+        const grandAll = recapRows.reduce((s, r) => s + r.totalAll, 0);
+        const grandPaid = recapRows.reduce((s, r) => s + r.totalPaid, 0);
+        const grandPending = recapRows.reduce((s, r) => s + r.totalPending, 0);
+        rows.push(`TOTAL | ${recapRows.length} Mahasiswa | Semua | - | ${formatRupiah(grandPaid)} | ${formatRupiah(grandPending)} | ${formatRupiah(grandAll)}`);
+      }
+      const cols = ['NIM', 'Nama Mahasiswa', 'Kampus', 'Kelompok', 'Sudah Dibayar', 'Belum Dibayar', 'Total Otomatis'];
+      const blob = generateSimplePdfBlob(
+        'Rekapan per Nama Mahasiswa - Bisyaroh Kelompok (10%)',
+        rows.length ? rows : ['- | Belum ada data | - | 0 | Rp0 | Rp0 | Rp0'],
+        cols
+      );
+      triggerDownloadBlob(blob, 'rekap-per-nama-bisyaroh-kelompok-10persen.pdf');
+      showToast('PDF Rekapan per Nama Bisyaroh Kelompok (10%) diunduh.');
+    }
+
+    function downloadBisyarohKelompokPdf() {
+      const isAdmin = session.role === 'admin';
+      const groups = (state.bisyarohKelompok || []).filter(grp => {
+        const campusKey = grp.campus === 'all' ? 'all' : normalizeCampusKey(grp.campus || 'pusat');
+        if (isAdmin) {
+          return bisyarohKelompokCampusFilter === 'all' || campusKey === 'all' || campusKey === bisyarohKelompokCampusFilter;
+        }
+        return Array.isArray(grp.memberIds) && grp.memberIds.includes(session.memberId);
+      });
+
+      const rows = [];
+      groups.forEach(grp => {
+        const ids = Array.isArray(grp.memberIds) ? grp.memberIds : [];
+        const calc = calculateBisyarohKelompokShare(grp.grossTotal, ids.length);
+        const names = ids
+          .map(id => state.members.find(m => m.id === id)?.name || '-')
+          .join(', ');
+        rows.push(
+          `${grp.date} | ${grp.groupName} | ${formatRupiah(calc.tenPercent)} | ${calc.count} org | ${formatRupiah(calc.perPerson)} | ${names} | ${grp.status}`
+        );
+      });
+
+      const cols = ['Tanggal', 'Kelompok', 'Alokasi 10%', 'Anggota', 'Per Orang', 'Daftar Nama', 'Status'];
+      const blob = generateSimplePdfBlob(
+        'Rekap Bisyaroh Kelompok (10% Dibagi Anggota) UPZ UNPAM',
+        rows.length ? rows : ['- | Belum ada data Bisyaroh Kelompok | Rp0 | 0 | Rp0 | - | -'],
+        cols
+      );
+      triggerDownloadBlob(blob, 'rekap-bisyaroh-kelompok-upz.pdf');
+      showToast('PDF Bisyaroh Kelompok diunduh.');
     }
 
     function ensureOrgProfile() {
@@ -3311,10 +5249,16 @@
       ensureAutoVideoPlays();
 
       if (session.role === 'user' || session.role === 'bph') {
+        const userAttBox = document.getElementById('user-attendance-box');
+        if (userAttBox) {
+          userAttBox.classList.remove('hidden');
+          userAttBox.style.display = 'block';
+        }
         const rows = state.attendance.filter(
           a => a.memberId === session.memberId && normalizeCampusKey(a.campus) === activeCampus
         );
         const hadir = rows.filter(r => r.status === 'Hadir').length;
+        const terlambat = rows.filter(r => r.status === 'Hadir' && Boolean(r.isLate)).length;
         const sakit = rows.filter(r => r.status === 'Sakit').length;
         const izin = rows.filter(r => r.status === 'Izin').length;
         const alpa = rows.filter(r => r.status === 'Alpa' || r.status === 'Alpha').length;
@@ -3325,6 +5269,10 @@
           <div class="rounded-2xl bg-teal-50 border border-teal-100 p-3.5">
             <div class="text-xs font-semibold text-teal-700">Hadir</div>
             <div class="text-xl font-extrabold text-teal-900 mt-0.5">${hadir}</div>
+          </div>
+          <div class="rounded-2xl bg-orange-50 border border-orange-200 p-3.5">
+            <div class="text-xs font-semibold text-orange-700">Terlambat</div>
+            <div class="text-xl font-extrabold text-orange-900 mt-0.5">${terlambat}</div>
           </div>
           <div class="rounded-2xl bg-sky-50 border border-sky-100 p-3.5">
             <div class="text-xs font-semibold text-sky-700">Sakit</div>
@@ -3338,11 +5286,21 @@
             <div class="text-xs font-semibold text-rose-700">Alpa</div>
             <div class="text-xl font-extrabold text-rose-900 mt-0.5">${alpa}</div>
           </div>
-          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3.5">
             <div class="text-xs font-semibold text-indigo-700">Persentase</div>
             <div class="text-xl font-extrabold text-indigo-950 mt-0.5">${pct}%</div>
           </div>
         `;
+      } else {
+        const userAttBox = document.getElementById('user-attendance-box');
+        if (userAttBox) {
+          userAttBox.classList.add('hidden');
+          userAttBox.style.display = 'none';
+        }
+        const userAttCards = document.getElementById('user-att-cards');
+        if (userAttCards) {
+          userAttCards.innerHTML = '';
+        }
       }
 
       const agWrap = document.getElementById('beranda-agenda-list');
@@ -3351,8 +5309,20 @@
         return normalizeCampusKey(m.campus) === activeCampus;
       });
       const items = [
-        ...visibleMarkers.map(m => ({ date: m.date, label: `${m.type}: ${m.label}`, badge: m.type, notes: m.notes || '' })),
-        ...state.schedules.map(s => ({ date: s.date, label: s.title, badge: 'Jadwal', notes: s.notes || '' }))
+        ...visibleMarkers.map(m => ({
+          date: m.date,
+          label: `${m.type}: ${m.label}`,
+          badge: m.type,
+          notes: m.notes || '',
+          officerSummary: formatMarkerOfficersSummary(m)
+        })),
+        ...state.schedules.map(s => ({
+          date: s.date,
+          label: s.title,
+          badge: 'Jadwal',
+          notes: s.notes || '',
+          officerSummary: ''
+        }))
       ].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
 
       if (agWrap) {
@@ -3367,6 +5337,7 @@
                   <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${st.badgeClass}">${escapeHtml(st.text)}</span>
                 </div>
                 <div class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(it.label)}</div>
+                ${it.officerSummary ? `<div class="text-[11px] font-semibold text-teal-800 leading-snug">👥 Petugas: ${escapeHtml(it.officerSummary)}</div>` : ''}
                 ${it.notes ? `<div class="text-[11px] text-slate-600 leading-snug">📝 ${escapeHtml(it.notes)}</div>` : ''}
               </div>
               <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700">${escapeHtml(it.badge)}</span>
@@ -3457,6 +5428,85 @@
       };
     }
 
+    function getEligibleMarkerOfficers(campusScope = null) {
+      const selectedCampus = campusScope || document.getElementById('marker-campus')?.value || (session.role === 'bph' ? session.campus : 'pusat');
+      return state.members.filter(m => {
+        if (m.role === 'admin') return false;
+        if (selectedCampus === 'all') return true;
+        return normalizeCampusKey(m.campus) === normalizeCampusKey(selectedCampus);
+      });
+    }
+
+    function updateMarkerOfficersCounter() {
+      const countEl = document.getElementById('marker-officers-count');
+      if (!countEl) return;
+      const checkboxes = Array.from(document.querySelectorAll('input[name="marker-officer-chk"]'));
+      const checkedCount = checkboxes.filter(c => c.checked).length;
+      if (checkboxes.length > 0 && checkedCount === checkboxes.length) {
+        countEl.textContent = `Semua Petugas (${checkedCount} orang)`;
+        countEl.className = 'ml-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800';
+      } else {
+        countEl.textContent = `${checkedCount} dipilih`;
+        countEl.className = 'ml-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800';
+      }
+    }
+
+    function populateMarkerOfficersOptions(preselectedIds = []) {
+      const wrap = document.getElementById('marker-officers-list');
+      if (!wrap) return;
+      const officers = getEligibleMarkerOfficers();
+      if (!officers.length) {
+        wrap.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Belum ada anggota/mahasiswa pada pilihan kampus ini.</p>`;
+        updateMarkerOfficersCounter();
+        return;
+      }
+      const selectedSet = new Set(Array.isArray(preselectedIds) ? preselectedIds : []);
+      wrap.innerHTML = officers.map(m => {
+        const roleTag = m.role === 'bph' ? 'BPH' : 'User';
+        const campusTag = normalizeCampusKey(m.campus) === 'serang' ? 'Serang' : 'Pusat';
+        const isChecked = selectedSet.has(m.id) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-2 rounded-xl bg-white border border-slate-200/90 hover:border-indigo-300 px-2.5 py-2 cursor-pointer text-xs transition">
+            <input type="checkbox" name="marker-officer-chk" value="${escapeHtml(m.id)}" ${isChecked} onchange="updateMarkerOfficersCounter()" class="rounded text-indigo-700 focus:ring-indigo-500" />
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-slate-800 truncate">${escapeHtml(m.name)}</div>
+              <div class="text-[10px] text-slate-500 truncate">${escapeHtml(roleTag)} • ${escapeHtml(campusTag)} (${escapeHtml(m.nim)})</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+      updateMarkerOfficersCounter();
+    }
+
+    function toggleSelectAllMarkerOfficers(selectAll) {
+      const checkboxes = document.querySelectorAll('input[name="marker-officer-chk"]');
+      checkboxes.forEach(chk => {
+        chk.checked = Boolean(selectAll);
+      });
+      updateMarkerOfficersCounter();
+    }
+
+    function formatMarkerOfficersSummary(marker) {
+      if (!marker) return '';
+      if (marker.allOfficers) {
+        const names = Array.isArray(marker.officerNames) && marker.officerNames.length
+          ? ` (${marker.officerNames.join(', ')})`
+          : '';
+        return `Semua yang Bertugas${names}`;
+      }
+      const ids = Array.isArray(marker.officerIds) ? marker.officerIds : [];
+      if (ids.length) {
+        const resolvedNames = ids
+          .map(id => state.members.find(m => m.id === id)?.name)
+          .filter(Boolean);
+        if (resolvedNames.length) return resolvedNames.join(', ');
+      }
+      if (Array.isArray(marker.officerNames) && marker.officerNames.length) {
+        return marker.officerNames.join(', ');
+      }
+      return '';
+    }
+
     onEl('marker-form', 'submit', function (e) {
       e.preventDefault();
       if (session.role !== 'admin' && session.role !== 'bph') return;
@@ -3469,13 +5519,25 @@
       const campusScope = selectedCampus === 'all'
         ? 'all'
         : normalizeCampusKey(selectedCampus || (session.role === 'bph' ? session.campus : 'pusat'));
+
+      const allCheckboxes = Array.from(document.querySelectorAll('input[name="marker-officer-chk"]'));
+      const checkedCheckboxes = allCheckboxes.filter(c => c.checked);
+      const officerIds = checkedCheckboxes.map(c => c.value);
+      const officerNames = officerIds
+        .map(id => state.members.find(m => m.id === id)?.name)
+        .filter(Boolean);
+      const allOfficers = allCheckboxes.length > 0 && checkedCheckboxes.length === allCheckboxes.length;
+
       state.markers.push({
         id: 'mk_' + Date.now(),
         date,
         type,
         label,
         notes,
-        campus: campusScope
+        campus: campusScope,
+        allOfficers,
+        officerIds,
+        officerNames
       });
       saveState();
       this.reset();
@@ -3483,11 +5545,12 @@
       if (campusSelectEl && session.role === 'bph') {
         campusSelectEl.value = normalizeCampusKey(session.campus);
       }
+      populateMarkerOfficersOptions([]);
       renderCalendar();
       renderMarkersAndSchedules();
       populatePresensiActivityOptions();
       renderBeranda();
-      showToast('Agenda & jadwal berhasil ditambahkan ke kalender.');
+      showToast('Agenda & daftar petugas berhasil ditambahkan ke kalender.');
     });
 
     function deleteMarker(id) {
@@ -3589,7 +5652,8 @@
           type: m.type,
           title: m.label,
           notes: m.notes || '',
-          campus: m.campus || 'all'
+          campus: m.campus || 'all',
+          officerSummary: formatMarkerOfficersSummary(m)
         })),
         ...state.schedules.map(s => ({
           id: s.id,
@@ -3598,7 +5662,8 @@
           type: 'Jadwal',
           title: s.title,
           notes: s.notes || '',
-          campus: 'all'
+          campus: 'all',
+          officerSummary: ''
         }))
       ].sort((a, b) => a.date.localeCompare(b.date));
 
@@ -3622,6 +5687,7 @@
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${st.badgeClass}">${escapeHtml(st.text)}</span>
               </div>
               <div class="text-sm font-extrabold text-slate-900">${escapeHtml(item.title)}</div>
+              ${item.officerSummary ? `<div class="text-xs font-semibold text-teal-800">👥 Petugas: ${escapeHtml(item.officerSummary)}</div>` : ''}
               ${item.notes ? `<div class="text-xs text-slate-600">📝 ${escapeHtml(item.notes)}</div>` : ''}
             </div>
             ${canManage && item.kind === 'marker' ? `
@@ -3647,7 +5713,7 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-slate-200 text-slate-500 uppercase">
-              <th class="py-2.5 px-3">Tanggal</th>
+              <th class="py-2.5 px-3">Tanggal & Jam</th>
               <th class="py-2.5 px-3">Kampus</th>
               ${isAdmin ? '<th class="py-2.5 px-3">Mahasiswa</th>' : ''}
               <th class="py-2.5 px-3">Kegiatan</th>
@@ -3658,6 +5724,7 @@
           <tbody class="divide-y divide-slate-100">
             ${rows.map(r => {
               const m = state.members.find(x => x.id === r.memberId);
+              const isLateRow = Boolean(r.isLate);
               const badgeCls = r.status === 'Hadir'
                 ? 'bg-teal-100 text-teal-800'
                 : r.status === 'Sakit'
@@ -3665,14 +5732,18 @@
                   : r.status === 'Izin'
                     ? 'bg-amber-100 text-amber-800'
                     : 'bg-rose-100 text-rose-800';
+              const timeTag = r.submittedTime ? ` • ${escapeHtml(r.submittedTime)} WIB` : '';
               return `
                 <tr class="hover:bg-slate-50/80">
-                  <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(r.date)}</td>
+                  <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(r.date)}${timeTag}</td>
                   <td class="py-2.5 px-3 font-bold text-indigo-800">${escapeHtml(getCampusDisplayLabel(r.campus))}</td>
                   ${isAdmin ? `<td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(m ? m.name : '-')}</td>` : ''}
                   <td class="py-2.5 px-3 text-slate-700">${escapeHtml(r.activity)}</td>
                   <td class="py-2.5 px-3 text-slate-500">${typeof r.distanceMeters === 'number' ? `${r.distanceMeters} m` : '-'}</td>
-                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold ${badgeCls}">${escapeHtml(r.status)}</span></td>
+                  <td class="py-2.5 px-3">
+                    <span class="px-2.5 py-0.5 rounded-full font-bold ${badgeCls}">${escapeHtml(r.status)}</span>
+                    ${isLateRow ? '<span class="ml-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Terlambat</span>' : ''}
+                  </td>
                 </tr>
               `;
             }).join('')}
@@ -3703,11 +5774,12 @@
       const key = normalizeCampusKey(campusKey);
       const summaryWrap = document.getElementById(`admin-rekap-summary-${key}-wrap`);
       const tableWrap = document.getElementById(`admin-rekap-table-${key}-wrap`);
+      const campusMembers = state.members.filter(m => m.role !== 'admin' && normalizeCampusKey(m.campus) === key);
       const records = state.attendance.filter(a => normalizeCampusKey(a.campus) === key);
 
       if (summaryWrap) {
-        if (!state.members.length) {
-          summaryWrap.innerHTML = `<p class="text-xs text-slate-500">Belum ada data mahasiswa.</p>`;
+        if (!campusMembers.length) {
+          summaryWrap.innerHTML = `<p class="text-xs text-slate-500">Belum ada nama mahasiswa/BPH yang terdaftar di ${getCampusDisplayLabel(key)}.</p>`;
         } else {
           summaryWrap.innerHTML = `
             <table class="w-full text-left border-collapse text-xs">
@@ -3716,6 +5788,7 @@
                   <th class="py-2 px-3">NIM</th>
                   <th class="py-2 px-3">Nama Mahasiswa</th>
                   <th class="py-2 px-3">Hadir</th>
+                  <th class="py-2 px-3">Terlambat</th>
                   <th class="py-2 px-3">Sakit</th>
                   <th class="py-2 px-3">Izin</th>
                   <th class="py-2 px-3">Alpa</th>
@@ -3723,9 +5796,10 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                ${state.members.map(m => {
+                ${campusMembers.map(m => {
                   const mRows = records.filter(r => r.memberId === m.id);
                   const hadir = mRows.filter(r => r.status === 'Hadir').length;
+                  const terlambat = mRows.filter(r => r.status === 'Hadir' && Boolean(r.isLate)).length;
                   const sakit = mRows.filter(r => r.status === 'Sakit').length;
                   const izin = mRows.filter(r => r.status === 'Izin').length;
                   const alpa = mRows.filter(r => r.status === 'Alpa' || r.status === 'Alpha').length;
@@ -3735,6 +5809,7 @@
                       <td class="py-2 px-3 font-semibold text-slate-700">${escapeHtml(m.nim)}</td>
                       <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(m.name)}</td>
                       <td class="py-2 px-3 font-bold text-teal-700">${hadir}</td>
+                      <td class="py-2 px-3 font-bold text-orange-700">${terlambat}</td>
                       <td class="py-2 px-3 font-bold text-sky-700">${sakit}</td>
                       <td class="py-2 px-3 font-bold text-amber-700">${izin}</td>
                       <td class="py-2 px-3 font-bold text-rose-700">${alpa}</td>
@@ -3767,13 +5842,15 @@
               <tbody class="divide-y divide-slate-100">
                 ${records.map(r => {
                   const m = state.members.find(x => x.id === r.memberId);
+                  const lateTag = r.isLate ? ' (Terlambat)' : '';
+                  const timeTag = r.submittedTime ? ` • ${escapeHtml(r.submittedTime)}` : '';
                   return `
                     <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-3 font-semibold text-slate-700">${escapeHtml(r.date)}</td>
+                      <td class="py-2 px-3 font-semibold text-slate-700">${escapeHtml(r.date)}${timeTag}</td>
                       <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(m ? m.name : '-')}</td>
                       <td class="py-2 px-3 text-slate-700">${escapeHtml(r.activity)}</td>
                       <td class="py-2 px-3 text-slate-500">${typeof r.distanceMeters === 'number' ? `${r.distanceMeters} m` : '-'}</td>
-                      <td class="py-2 px-3 font-bold text-indigo-700">${escapeHtml(r.status)}</td>
+                      <td class="py-2 px-3 font-bold text-indigo-700">${escapeHtml(r.status)}${lateTag ? `<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-800">Terlambat</span>` : ''}</td>
                       <td class="py-2 px-3 text-right">
                         <button type="button" onclick="deleteAttendance('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">
                           Hapus
@@ -3809,7 +5886,8 @@
       const sel = document.getElementById('bill-member-select');
       if (!sel) return;
       sel.innerHTML = state.members
-        .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — ${escapeHtml(m.nim)}</option>`)
+        .filter(m => m.role !== 'admin')
+        .map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — ${escapeHtml(m.nim)} (${escapeHtml(getCampusDisplayLabel(m.campus))})</option>`)
         .join('');
     }
 
@@ -3833,116 +5911,45 @@
       showToast('Tagihan ditambahkan.');
     });
 
-    function renderBills() {
-      const wrap = document.getElementById('bills-container');
-      const overviewWrap = document.getElementById('bills-overview-cards');
-      const adminRekapBox = document.getElementById('admin-bills-rekap-box');
-      const adminRekapTable = document.getElementById('admin-bills-rekap-table');
-      const isAdmin = session.role === 'admin';
-      const rows = isAdmin ? state.bills : state.bills.filter(b => b.memberId === session.memberId);
+    function setBillsCampusFilter(filterKey) {
+      billsCampusFilter = filterKey === 'pusat' || filterKey === 'serang' ? filterKey : 'all';
+      const secPusat = document.getElementById('bills-section-pusat');
+      const secSerang = document.getElementById('bills-section-serang');
+      const tabAll = document.getElementById('bills-tab-all');
+      const tabPusat = document.getElementById('bills-tab-pusat');
+      const tabSerang = document.getElementById('bills-tab-serang');
 
-      const grandTotalAll = rows.reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
-      const grandTotalPaid = rows
-        .filter(b => b.status === 'Lunas')
-        .reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
-      const grandTotalUnpaid = Math.max(0, grandTotalAll - grandTotalPaid);
+      if (secPusat) secPusat.classList.toggle('hidden', billsCampusFilter === 'serang');
+      if (secSerang) secSerang.classList.toggle('hidden', billsCampusFilter === 'pusat');
 
-      if (overviewWrap) {
-        overviewWrap.innerHTML = `
-          <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-3.5">
-            <div class="text-xs font-semibold text-amber-800">Sisa Harus Dibayar (Belum Lunas)</div>
-            <div class="text-lg sm:text-xl font-extrabold text-amber-950 mt-0.5">${formatRupiah(grandTotalUnpaid)}</div>
-          </div>
-          <div class="rounded-2xl bg-teal-50 border border-teal-200/80 p-3.5">
-            <div class="text-xs font-semibold text-teal-800">Total Sudah Dibayarkan (Lunas)</div>
-            <div class="text-lg sm:text-xl font-extrabold text-teal-950 mt-0.5">${formatRupiah(grandTotalPaid)}</div>
-          </div>
-          <div class="rounded-2xl bg-indigo-50 border border-indigo-200/80 p-3.5">
-            <div class="text-xs font-semibold text-indigo-800">Total Keseluruhan Tagihan</div>
-            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-0.5">${formatRupiah(grandTotalAll)}</div>
-          </div>
-        `;
+      const activeBtn = 'px-3.5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold transition';
+      const idleBtn = 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition';
+      if (tabAll) tabAll.className = billsCampusFilter === 'all' ? activeBtn : idleBtn;
+      if (tabPusat) tabPusat.className = billsCampusFilter === 'pusat' ? activeBtn : idleBtn;
+      if (tabSerang) tabSerang.className = billsCampusFilter === 'serang' ? activeBtn : idleBtn;
+    }
+
+    function renderBillItemCardsHtml(rows, isAdmin, emptyMessage = 'Tidak ada tagihan untuk ditampilkan.') {
+      if (!Array.isArray(rows) || !rows.length) {
+        return `<p class="text-xs text-slate-500 py-1">${escapeHtml(emptyMessage)}</p>`;
       }
 
-      if (adminRekapBox && adminRekapTable) {
-        adminRekapBox.classList.toggle('hidden', !isAdmin);
-        if (isAdmin) {
-          const userSummaries = state.members.map(m => {
-            const mBills = state.bills.filter(b => b.memberId === m.id);
-            const itemCount = mBills.reduce((acc, b) => acc + Math.max(1, Number(b.count || 1)), 0);
-            const totalAll = mBills.reduce((acc, b) => acc + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
-            const totalPaid = mBills
-              .filter(b => b.status === 'Lunas')
-              .reduce((acc, b) => acc + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
-            const totalDue = Math.max(0, totalAll - totalPaid);
-            const billNames = mBills.length
-              ? mBills.map(b => `${b.title} (${b.status === 'Lunas' ? 'Lunas' : 'Belum'})`).join(', ')
-              : 'Belum ada tagihan';
-            return { m, itemCount, totalAll, totalPaid, totalDue, billNames };
-          });
-
-          adminRekapTable.innerHTML = `
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
-                  <th class="py-2.5 px-3">Nama User & NIM</th>
-                  <th class="py-2.5 px-3">Rincian Tagihan</th>
-                  <th class="py-2.5 px-3 text-center">Jumlah Tagihan</th>
-                  <th class="py-2.5 px-3 text-right">Total Semua</th>
-                  <th class="py-2.5 px-3 text-right">Sudah Dibayar</th>
-                  <th class="py-2.5 px-3 text-right">Sisa Harus Dibayar</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${userSummaries.map(u => `
-                  <tr class="hover:bg-slate-50/80">
-                    <td class="py-2.5 px-3">
-                      <div class="font-extrabold text-slate-900">${escapeHtml(u.m.name)}</div>
-                      <div class="text-[11px] text-slate-500">NIM: ${escapeHtml(u.m.nim)} • ${escapeHtml(u.m.prodi)}</div>
-                    </td>
-                    <td class="py-2.5 px-3 text-slate-700 max-w-xs">${escapeHtml(u.billNames)}</td>
-                    <td class="py-2.5 px-3 text-center font-bold text-slate-800">${u.itemCount}</td>
-                    <td class="py-2.5 px-3 text-right font-semibold text-slate-800">${formatRupiah(u.totalAll)}</td>
-                    <td class="py-2.5 px-3 text-right font-bold text-teal-700">${formatRupiah(u.totalPaid)}</td>
-                    <td class="py-2.5 px-3 text-right font-extrabold ${u.totalDue > 0 ? 'text-amber-700' : 'text-teal-700'}">${formatRupiah(u.totalDue)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-              <tfoot>
-                <tr class="border-t-2 border-slate-200 bg-indigo-50/60 font-extrabold text-slate-900">
-                  <td colspan="2" class="py-2.5 px-3 uppercase">Total Keseluruhan Semua User</td>
-                  <td class="py-2.5 px-3 text-center">${rows.reduce((acc, b) => acc + Math.max(1, Number(b.count || 1)), 0)}</td>
-                  <td class="py-2.5 px-3 text-right">${formatRupiah(grandTotalAll)}</td>
-                  <td class="py-2.5 px-3 text-right text-teal-800">${formatRupiah(grandTotalPaid)}</td>
-                  <td class="py-2.5 px-3 text-right text-amber-800">${formatRupiah(grandTotalUnpaid)}</td>
-                </tr>
-              </tfoot>
-            </table>
-          `;
-        }
-      }
-
-      if (!rows.length) {
-        wrap.innerHTML = `<p class="text-sm text-slate-500">Tidak ada tagihan untuk ditampilkan.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = rows.map(b => {
-        const m = state.members.find(x => x.id === b.memberId) || { name: '-', nim: '-', prodi: '-' };
+      return rows.map(b => {
+        const m = state.members.find(x => x.id === b.memberId) || { name: '-', nim: '-', prodi: '-', campus: 'pusat' };
         const count = Math.max(1, Number(b.count || 1));
         const amount = Math.max(0, Number(b.amount || 0));
         const total = count * amount;
         const isPaid = b.status === 'Lunas';
 
         return `
-          <div class="rounded-2xl border ${isPaid ? 'border-teal-200/80 bg-teal-50/30' : 'border-slate-200/80 bg-slate-50/70'} p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="rounded-2xl border ${isPaid ? 'border-teal-200/80 bg-teal-50/40' : 'border-slate-200/80 bg-white'} p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm font-extrabold text-slate-900">${escapeHtml(b.title)}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isPaid ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(b.status)}</span>
               </div>
               <div class="text-xs font-semibold text-indigo-800">
-                ${escapeHtml(m.name)} • NIM: ${escapeHtml(m.nim)} • Prodi: ${escapeHtml(m.prodi)}
+                ${escapeHtml(m.name)} • NIM: ${escapeHtml(m.nim)} • Prodi: ${escapeHtml(m.prodi)} (${escapeHtml(getCampusDisplayLabel(m.campus))})
               </div>
               <div class="text-xs text-slate-600">
                 Banyak Tagihan: <span class="font-bold text-slate-800">${count}</span> × ${formatRupiah(amount)} = <span class="font-extrabold text-slate-900">${formatRupiah(total)}</span>
@@ -3952,8 +5959,8 @@
 
             ${isAdmin ? `
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="adjustBillCount('${b.id}', -1)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold hover:bg-slate-100">- Qty</button>
-                <button type="button" onclick="adjustBillCount('${b.id}', 1)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold hover:bg-slate-100">+ Qty</button>
+                <button type="button" onclick="adjustBillCount('${b.id}', -1)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold hover:bg-slate-100">- Qty</button>
+                <button type="button" onclick="adjustBillCount('${b.id}', 1)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold hover:bg-slate-100">+ Qty</button>
                 <button type="button" onclick="toggleBillStatus('${b.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold hover:bg-teal-100">${isPaid ? 'Tandai Belum Lunas' : 'Tandai Lunas'}</button>
                 <button type="button" onclick="deleteBill('${b.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100">Hapus</button>
               </div>
@@ -4062,211 +6069,236 @@
         username === (state.adminAuth?.username || SINGLE_ADMIN.username) ||
         state.members.some(m => m.username === username);
       if (duplicateUser) {
-        showToast('Username sudah dipakai. Gunakan username lain.');
+        showToast('Username sudah digunakan akun lain.');
         return;
       }
 
-      state.members.push({ id: 'm_' + Date.now(), name, nim, prodi, schedule, username, password, role, campus });
+      state.members.push({
+        id: 'm_' + Date.now(),
+        name,
+        nim,
+        prodi,
+        schedule,
+        username,
+        password,
+        role,
+        campus
+      });
       saveState();
       this.reset();
       populateBillMemberSelect();
       renderMembers();
-      const roleLabel = role === 'admin' ? 'Admin' : (role === 'bph' ? 'BPH' : 'User');
-      const campusMsg = role === 'admin' ? '' : ` — ${getCampusDisplayLabel(campus)}`;
-      showToast(`Data & akun ${roleLabel}${campusMsg} berhasil dibuat.`);
+      renderAdminRekap();
+      renderBills();
+      showToast(`Akun ${name} (${role.toUpperCase()}) berhasil ditambahkan.`);
     });
 
     function renderMembers() {
-      const wrap = document.getElementById('members-grid');
+      const grid = document.getElementById('members-grid');
+      if (!grid) return;
       const isAdmin = session.role === 'admin';
-      const list = isAdmin ? state.members : state.members.filter(m => m.id === session.memberId);
+      const isReadOnlyViewer = !isAdmin;
+      const visibleMembers = isAdmin
+        ? state.members
+        : state.members.filter(m => m.role !== 'admin' && normalizeCampusKey(m.campus) === normalizeCampusKey(session.campus));
 
-      wrap.innerHTML = list.map(m => {
-        const memRole = m.role === 'admin' ? 'admin' : (m.role === 'bph' ? 'bph' : 'user');
-        const memCampus = normalizeCampusKey(m.campus);
-        const badgeStyle = memRole === 'admin'
+      if (!visibleMembers.length) {
+        grid.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada data mahasiswa/pengurus terdaftar.</p>`;
+        return;
+      }
+      grid.innerHTML = visibleMembers.map(m => {
+        const roleLabel = m.role === 'admin' ? 'Admin' : (m.role === 'bph' ? 'BPH' : 'User');
+        const roleBadge = m.role === 'admin'
           ? 'bg-indigo-100 text-indigo-800'
-          : (memRole === 'bph' ? 'bg-amber-100 text-amber-800' : 'bg-teal-50 text-teal-700');
-        const badgeText = memRole === 'admin' ? 'Admin' : (memRole === 'bph' ? 'BPH' : 'User');
-        const campusBadge = memRole !== 'admin'
-          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${memCampus === 'serang' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-50 text-indigo-800'}">${escapeHtml(getCampusDisplayLabel(memCampus))}</span>`
-          : '';
+          : (m.role === 'bph' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800');
+        const campusBadge = m.role === 'admin'
+          ? ''
+          : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(getCampusDisplayLabel(m.campus))}</span>`;
         return `
-        <div onclick="${isAdmin ? `openMemberModal('${m.id}')` : ''}" class="glass-card rounded-3xl p-5 ${isAdmin ? 'cursor-pointer hover:border-indigo-300 transition' : ''}">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h5 class="text-base font-extrabold text-slate-900">${escapeHtml(m.name)}</h5>
-                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${badgeStyle}">
-                  ${badgeText}
-                </span>
+          <div class="glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${roleBadge}">${roleLabel}</span>
                 ${campusBadge}
+                ${isReadOnlyViewer ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Hanya Lihat</span>' : ''}
               </div>
-              <p class="text-xs font-semibold text-indigo-700 mt-0.5">NIM: ${escapeHtml(m.nim)} • ${escapeHtml(m.prodi)}</p>
+              <h5 class="text-base font-extrabold text-slate-900 pt-1">${escapeHtml(m.name)}</h5>
+              <p class="text-xs font-semibold text-indigo-800">NIM: ${escapeHtml(m.nim)} • ${escapeHtml(m.prodi)}</p>
+              <p class="text-xs text-slate-600">Jadwal: ${escapeHtml(m.schedule || '-')}</p>
+              ${isAdmin
+                ? `<p class="text-[11px] text-slate-500">Username: <span class="font-bold text-slate-700">${escapeHtml(m.username || '-')}</span> • Password: <span class="font-bold text-slate-700">${escapeHtml(m.password || '-')}</span></p>`
+                : `<p class="text-[11px] text-slate-500">Username: <span class="font-bold text-slate-700">${escapeHtml(m.username || '-')}</span></p>`
+              }
             </div>
             ${isAdmin ? `
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="event.stopPropagation(); openMemberModal('${m.id}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">
-                  Edit
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="openMemberModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">
+                  Edit Data & Role
                 </button>
-                <button type="button" onclick="event.stopPropagation(); deleteMember('${m.id}')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+                <button type="button" onclick="deleteMember('${m.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
                   Hapus
                 </button>
               </div>
             ` : ''}
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 text-xs space-y-1">
-            <div>
-              <span class="font-bold text-slate-600">Jadwal Kelas:</span>
-              <span class="text-slate-800 font-medium ml-1">${escapeHtml(m.schedule || '-')}</span>
-            </div>
-            ${isAdmin ? `
-              <div>
-                <span class="font-bold text-slate-600">Akun Login (${badgeText}):</span>
-                <span class="text-teal-800 font-semibold ml-1">${escapeHtml(m.username)} / ${escapeHtml(m.password)}</span>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
+        `;
       }).join('');
     }
 
-    function deleteMember(id) {
-      if (session.role !== 'admin') return;
-      state.members = state.members.filter(m => m.id !== id);
-      state.attendance = state.attendance.filter(a => a.memberId !== id);
-      state.bills = state.bills.filter(b => b.memberId !== id);
-      saveState();
-      populateBillMemberSelect();
-      renderMembers();
-      renderBills();
-      renderAdminRekap();
-      renderBeranda();
-      showToast('Data mahasiswa & akun terkait berhasil dihapus.');
-    }
+    function renderCampusBillsBlock(campusKey) {
+      const key = normalizeCampusKey(campusKey);
+      const overviewEl = document.getElementById(`bills-overview-${key}`);
+      const rekapTableEl = document.getElementById(`admin-bills-rekap-${key}-table`);
+      const listEl = document.getElementById(`bills-list-${key}`);
 
-    function deleteGalleryPhoto(index) {
-      if (session.role !== 'admin') return;
-      if (!Array.isArray(state.settings.photos)) return;
-      state.settings.photos.splice(index, 1);
-      if (!state.settings.photos.length) {
-        state.settings.photos = [...DEFAULT_STATE.settings.photos];
-      }
-      saveState();
-      renderBeranda();
-      renderSettingsForm();
-      showToast('Foto galeri dihapus.');
-    }
+      const campusMembers = state.members.filter(m => m.role !== 'admin' && normalizeCampusKey(m.campus) === key);
+      const campusMemberIds = new Set(campusMembers.map(m => m.id));
+      const campusBills = state.bills.filter(b => campusMemberIds.has(b.memberId));
 
-    function resetDefaultPhotos() {
-      if (session.role !== 'admin') return;
-      state.settings.photos = [...DEFAULT_STATE.settings.photos];
-      const inputEl = document.getElementById('set-photo-files');
-      if (inputEl) inputEl.value = '';
-      saveState();
-      renderBeranda();
-      renderSettingsForm();
-      showToast('Galeri foto dikembalikan ke foto bawaan.');
-    }
+      const totalAll = campusBills.reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+      const totalPaid = campusBills
+        .filter(b => b.status === 'Lunas')
+        .reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+      const totalUnpaid = Math.max(0, totalAll - totalPaid);
 
-    function clearCustomVideo() {
-      if (session.role !== 'admin') return;
-      deleteCustomVideoBlobFromDb();
-      if (cachedCustomVideoObjectUrl) {
-        URL.revokeObjectURL(cachedCustomVideoObjectUrl);
-        cachedCustomVideoObjectUrl = '';
-      }
-      state.settings.videoUrl = '';
-      state.settings.videoStorage = '';
-      state.settings.videoName = '';
-      const inputEl = document.getElementById('set-video-file');
-      if (inputEl) inputEl.value = '';
-      saveState();
-      renderSettingsForm();
-      ensureAutoVideoPlays();
-      showToast('Video kustom dihapus, kembali ke video bawaan.');
-    }
-
-    function renderProfil() {
-      const wrap = document.getElementById('profil-card-wrap');
-      if (!wrap) return;
-      if (session.role === 'admin') {
-        wrap.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Profil Admin</span>
-              <h4 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(session.displayName)}</h4>
-              <p class="text-xs text-slate-500">Username: ${escapeHtml(session.username)} • Akses penuh pengelolaan & pengaturan portal</p>
-            </div>
-            <button type="button" onclick="switchTab('setelan')" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
-              Buka Setelan
-            </button>
+      if (overviewEl) {
+        overviewEl.innerHTML = `
+          <div class="rounded-2xl bg-white border border-amber-200 p-3">
+            <div class="text-[11px] font-semibold text-amber-800">Sisa Belum Dibayar (${getCampusDisplayLabel(key)})</div>
+            <div class="text-base sm:text-lg font-extrabold text-amber-950 mt-0.5">${formatRupiah(totalUnpaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-teal-200 p-3">
+            <div class="text-[11px] font-semibold text-teal-800">Sudah Dibayarkan (Lunas)</div>
+            <div class="text-base sm:text-lg font-extrabold text-teal-950 mt-0.5">${formatRupiah(totalPaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-indigo-200 p-3">
+            <div class="text-[11px] font-semibold text-indigo-800">Total Tagihan Kampus</div>
+            <div class="text-base sm:text-lg font-extrabold text-indigo-950 mt-0.5">${formatRupiah(totalAll)}</div>
           </div>
         `;
+      }
+
+      if (rekapTableEl) {
+        if (!campusMembers.length) {
+          rekapTableEl.innerHTML = `<p class="p-3.5 text-xs text-slate-500">Belum ada nama mahasiswa/BPH yang terdaftar di ${getCampusDisplayLabel(key)}.</p>`;
+        } else {
+          const userSummaries = campusMembers.map(m => {
+            const mBills = campusBills.filter(b => b.memberId === m.id);
+            const itemCount = mBills.reduce((acc, b) => acc + Math.max(1, Number(b.count || 1)), 0);
+            const uAll = mBills.reduce((acc, b) => acc + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+            const uPaid = mBills
+              .filter(b => b.status === 'Lunas')
+              .reduce((acc, b) => acc + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+            const uDue = Math.max(0, uAll - uPaid);
+            const billNames = mBills.length
+              ? mBills.map(b => `${b.title} (${b.status === 'Lunas' ? 'Lunas' : 'Belum'})`).join(', ')
+              : 'Belum ada tagihan';
+            return { m, itemCount, uAll, uPaid, uDue, billNames };
+          });
+
+          rekapTableEl.innerHTML = `
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Nama User & NIM</th>
+                  <th class="py-2.5 px-3">Rincian Tagihan</th>
+                  <th class="py-2.5 px-3 text-center">Jumlah</th>
+                  <th class="py-2.5 px-3 text-right">Total Semua</th>
+                  <th class="py-2.5 px-3 text-right">Sudah Dibayar</th>
+                  <th class="py-2.5 px-3 text-right">Sisa Harus Dibayar</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${userSummaries.map(u => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-3">
+                      <div class="font-extrabold text-slate-900">${escapeHtml(u.m.name)}</div>
+                      <div class="text-[11px] text-slate-500">NIM: ${escapeHtml(u.m.nim)} • ${escapeHtml(u.m.prodi)}</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-700 max-w-xs">${escapeHtml(u.billNames)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-slate-800">${u.itemCount}</td>
+                    <td class="py-2.5 px-3 text-right font-semibold text-slate-800">${formatRupiah(u.uAll)}</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-teal-700">${formatRupiah(u.uPaid)}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold ${u.uDue > 0 ? 'text-amber-700' : 'text-teal-700'}">${formatRupiah(u.uDue)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr class="border-t-2 border-slate-200 bg-slate-50 font-extrabold text-slate-900">
+                  <td colspan="2" class="py-2.5 px-3 uppercase">Total ${escapeHtml(getCampusDisplayLabel(key))}</td>
+                  <td class="py-2.5 px-3 text-center">${campusBills.reduce((acc, b) => acc + Math.max(1, Number(b.count || 1)), 0)}</td>
+                  <td class="py-2.5 px-3 text-right">${formatRupiah(totalAll)}</td>
+                  <td class="py-2.5 px-3 text-right text-teal-800">${formatRupiah(totalPaid)}</td>
+                  <td class="py-2.5 px-3 text-right text-amber-800">${formatRupiah(totalUnpaid)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          `;
+        }
+      }
+
+      if (listEl) {
+        listEl.innerHTML = renderBillItemCardsHtml(
+          campusBills,
+          true,
+          `Belum ada rincian tagihan untuk ${getCampusDisplayLabel(key)}.`
+        );
+      }
+    }
+
+    function renderBills() {
+      const wrap = document.getElementById('bills-container');
+      const overviewWrap = document.getElementById('bills-overview-cards');
+      const adminSepWrap = document.getElementById('admin-bills-separated-wrap');
+      const adminCampusTabs = document.getElementById('admin-bills-campus-tabs');
+      const btnPdfPusat = document.getElementById('btn-pdf-bills-pusat');
+      const btnPdfSerang = document.getElementById('btn-pdf-bills-serang');
+      const isAdmin = session.role === 'admin';
+      const rows = isAdmin ? state.bills : state.bills.filter(b => b.memberId === session.memberId);
+
+      const grandTotalAll = rows.reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+      const grandTotalPaid = rows
+        .filter(b => b.status === 'Lunas')
+        .reduce((sum, b) => sum + (Math.max(1, Number(b.count || 1)) * Math.max(0, Number(b.amount || 0))), 0);
+      const grandTotalUnpaid = Math.max(0, grandTotalAll - grandTotalPaid);
+
+      if (overviewWrap) {
+        overviewWrap.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-3.5">
+            <div class="text-xs font-semibold text-amber-800">${isAdmin ? 'Total Sisa Harus Dibayar (Semua Kampus)' : 'Sisa Harus Dibayar (Belum Lunas)'}</div>
+            <div class="text-lg sm:text-xl font-extrabold text-amber-950 mt-0.5">${formatRupiah(grandTotalUnpaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-200/80 p-3.5">
+            <div class="text-xs font-semibold text-teal-800">Total Sudah Dibayarkan (Lunas)</div>
+            <div class="text-lg sm:text-xl font-extrabold text-teal-950 mt-0.5">${formatRupiah(grandTotalPaid)}</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200/80 p-3.5">
+            <div class="text-xs font-semibold text-indigo-800">Total Keseluruhan Tagihan</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-0.5">${formatRupiah(grandTotalAll)}</div>
+          </div>
+        `;
+      }
+
+      if (adminCampusTabs) {
+        adminCampusTabs.classList.toggle('hidden', !isAdmin);
+        adminCampusTabs.classList.toggle('flex', isAdmin);
+      }
+      if (btnPdfPusat) btnPdfPusat.classList.toggle('hidden', !isAdmin);
+      if (btnPdfSerang) btnPdfSerang.classList.toggle('hidden', !isAdmin);
+
+      if (isAdmin) {
+        if (adminSepWrap) adminSepWrap.classList.remove('hidden');
+        if (wrap) wrap.classList.add('hidden');
+        renderCampusBillsBlock('pusat');
+        renderCampusBillsBlock('serang');
+        setBillsCampusFilter(billsCampusFilter);
         return;
       }
 
-      const mem = state.members.find(m => m.id === session.memberId) || { name: session.displayName, nim: '-', prodi: '-', schedule: '-' };
-      const roleTitle = session.role === 'bph' ? 'Profil BPH' : 'Profil Mahasiswa';
-      const campusLabel = getCampusDisplayLabel(mem.campus || session.campus);
-      wrap.innerHTML = `
-        <div class="space-y-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">${roleTitle}</span>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800">${escapeHtml(campusLabel)}</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(mem.name)}</h4>
-            <p class="text-xs text-slate-500">Tampilan lihat saja sesuai data & kampus yang ditetapkan Admin</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-            <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
-              <div class="text-xs font-semibold text-slate-500">NIM</div>
-              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.nim)}</div>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
-              <div class="text-xs font-semibold text-slate-500">Program Studi</div>
-              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.prodi)}</div>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
-              <div class="text-xs font-semibold text-slate-500">Wilayah Kampus</div>
-              <div class="font-extrabold text-indigo-800 mt-0.5">${escapeHtml(campusLabel)}</div>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-100 p-3.5">
-              <div class="text-xs font-semibold text-slate-500">Jadwal Kelas</div>
-              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.schedule)}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function openMemberModal(id) {
-      if (session.role !== 'admin') return;
-      const m = state.members.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('edit-mem-id').value = m.id;
-      document.getElementById('edit-mem-name').value = m.name;
-      document.getElementById('edit-mem-nim').value = m.nim;
-      document.getElementById('edit-mem-prodi').value = m.prodi;
-      document.getElementById('edit-mem-schedule').value = m.schedule || '';
-      document.getElementById('edit-mem-username').value = m.username || '';
-      document.getElementById('edit-mem-password').value = m.password || '';
-      const roleSelect = document.getElementById('edit-mem-role');
-      if (roleSelect) roleSelect.value = m.role === 'admin' ? 'admin' : (m.role === 'bph' ? 'bph' : 'user');
-      const campusSelect = document.getElementById('edit-mem-campus');
-      if (campusSelect) campusSelect.value = normalizeCampusKey(m.campus);
-      const modal = document.getElementById('member-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeMemberModal() {
-      const modal = document.getElementById('member-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+      if (adminSepWrap) adminSepWrap.classList.add('hidden');
+      if (wrap) {
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = renderBillItemCardsHtml(rows, false, 'Tidak ada tagihan untuk ditampilkan.');
       }
     }
 
@@ -4305,6 +6337,110 @@
       const editedCampusLabel = m.role === 'admin' ? '' : ` — ${getCampusDisplayLabel(m.campus)}`;
       showToast(`Data & hak akses (${editedRoleLabel}${editedCampusLabel}) diperbarui.`);
     });
+
+    function openMemberModal(id) {
+      if (session.role !== 'admin') return;
+      const m = state.members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('edit-mem-id').value = m.id;
+      document.getElementById('edit-mem-name').value = m.name || '';
+      document.getElementById('edit-mem-nim').value = m.nim || '';
+      document.getElementById('edit-mem-prodi').value = m.prodi || '';
+      document.getElementById('edit-mem-schedule').value = m.schedule || '';
+      document.getElementById('edit-mem-username').value = m.username || '';
+      document.getElementById('edit-mem-password').value = m.password || '';
+      document.getElementById('edit-mem-role').value = m.role === 'admin' ? 'admin' : (m.role === 'bph' ? 'bph' : 'user');
+      document.getElementById('edit-mem-campus').value = normalizeCampusKey(m.campus);
+      const modal = document.getElementById('member-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeMemberModal() {
+      const modal = document.getElementById('member-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function deleteMember(id) {
+      if (session.role !== 'admin') return;
+      state.members = state.members.filter(m => m.id !== id);
+      state.bills = state.bills.filter(b => b.memberId !== id);
+      state.attendance = state.attendance.filter(a => a.memberId !== id);
+      state.hafalan = (state.hafalan || []).filter(h => h.memberId !== id);
+      state.bisyaroh = (state.bisyaroh || []).filter(b => b.memberId !== id);
+      saveState();
+      populateBillMemberSelect();
+      renderMembers();
+      renderAdminRekap();
+      renderBills();
+      renderHafalan();
+      renderBisyaroh();
+      showToast('Data mahasiswa/pengurus berhasil dihapus.');
+    }
+
+    function renderProfil() {
+      const wrap = document.getElementById('profil-card-wrap');
+      if (!wrap) return;
+      if (session.role === 'admin') {
+        wrap.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="h-14 w-14 rounded-2xl theme-btn-grad text-white flex items-center justify-center font-extrabold text-xl">ADM</div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Administrator</span>
+                <h4 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(session.displayName || 'Administrator UPZ UNPAM')}</h4>
+                <p class="text-xs text-slate-500">Username Login: <span class="font-bold text-slate-800">${escapeHtml(state.adminAuth?.username || SINGLE_ADMIN.username)}</span></p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600 space-y-1">
+              <div><span class="font-bold text-slate-800">Hak Akses:</span> Penuh (Kelola Kampus Pusat & Serang, Tagihan, Presensi, Setoran Hafalan, Mahasiswa & Setelan)</div>
+              <div><span class="font-bold text-slate-800">Instansi:</span> Unit Pengumpul Zakat — Universitas Pamulang</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const mem = state.members.find(m => m.id === session.memberId) || {};
+      const roleLabel = session.role === 'bph' ? 'BPH (Badan Pengurus Harian)' : 'User / Mahasiswa UPZ';
+      wrap.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="h-14 w-14 rounded-2xl theme-btn-grad text-white flex items-center justify-center font-extrabold text-xl">
+              ${escapeHtml((mem.name || 'U').slice(0, 2).toUpperCase())}
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">${escapeHtml(roleLabel)}</span>
+              <h4 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(mem.name || session.displayName || 'Mahasiswa UPZ')}</h4>
+              <p class="text-xs font-semibold text-indigo-800">${escapeHtml(getCampusDisplayLabel(mem.campus || session.campus))}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+              <div class="text-slate-500">NIM</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.nim || '-')}</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+              <div class="text-slate-500">Program Studi</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.prodi || '-')}</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+              <div class="text-slate-500">Username Akun</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.username || session.username || '-')}</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+              <div class="text-slate-500">Jadwal Kelas</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${escapeHtml(mem.schedule || '-')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     function renderSettingsForm() {
       const pusatNameEl = document.getElementById('set-geo-pusat-name');
@@ -4700,12 +6836,11 @@
     }
 
     function downloadAttendanceSummaryPdf(campusFilter = null) {
-      const key = campusFilter ? normalizeCampusKey(campusFilter) : null;
-      const sourceRecords = key
-        ? state.attendance.filter(a => normalizeCampusKey(a.campus) === key)
-        : state.attendance;
-      const rows = state.members.map(m => {
-        const mRows = sourceRecords.filter(a => a.memberId === m.id);
+      const key = normalizeCampusKey(campusFilter || 'pusat');
+      const campusMembers = state.members.filter(m => m.role !== 'admin' && normalizeCampusKey(m.campus) === key);
+      const records = state.attendance.filter(a => normalizeCampusKey(a.campus) === key);
+      const rows = campusMembers.map(m => {
+        const mRows = records.filter(r => r.memberId === m.id);
         const hadir = mRows.filter(r => r.status === 'Hadir').length;
         const sakit = mRows.filter(r => r.status === 'Sakit').length;
         const izin = mRows.filter(r => r.status === 'Izin').length;
@@ -4713,12 +6848,38 @@
         const pct = mRows.length ? Math.round((hadir / mRows.length) * 100) : 0;
         return `${m.nim} | ${m.name} | ${hadir} | ${sakit} | ${izin} | ${alpa} | ${pct}%`;
       });
-      const cols = ['NIM', 'Nama User', 'Hadir', 'Sakit', 'Izin', 'Alpa', 'Persen'];
+      const cols = ['NIM', 'Mahasiswa', 'Hadir', 'Sakit', 'Izin', 'Alpa', 'Persentase'];
+      const titleLabel = `Rekapitulasi Kehadiran ${getCampusDisplayLabel(key)}`;
+      const blob = generateSimplePdfBlob(
+        titleLabel,
+        rows.length ? rows : ['-', 'Belum ada mahasiswa terdaftar', '0', '0', '0', '0', '0%'],
+        cols
+      );
+      triggerDownloadBlob(blob, `rekap-kehadiran-${key}.pdf`);
+      showToast(`PDF ${titleLabel} diunduh.`);
+    }
+
+    function downloadBillsPdf(campusFilter = null) {
+      const key = campusFilter ? normalizeCampusKey(campusFilter) : null;
+      const rows = state.bills
+        .filter(b => {
+          if (session.role !== 'admin' && b.memberId !== session.memberId) return false;
+          if (!key) return true;
+          const m = state.members.find(x => x.id === b.memberId);
+          return m && normalizeCampusKey(m.campus) === key;
+        })
+        .map(b => {
+          const m = state.members.find(x => x.id === b.memberId) || { name: '-', nim: '-', campus: 'pusat' };
+          const count = Math.max(1, Number(b.count || 1));
+          const total = count * Number(b.amount || 0);
+          return `${m.nim} | ${m.name} | ${getCampusDisplayLabel(m.campus)} | ${b.title} | ${count} | ${formatRupiah(total)} | ${b.status}`;
+        });
+      const cols = ['NIM', 'Mahasiswa', 'Kampus', 'Tagihan', 'Qty', 'Total', 'Status'];
       const titleLabel = key
-        ? `Ringkasan Kehadiran ${getCampusDisplayLabel(key)}`
-        : 'Ringkasan Kehadiran User UPZ UNPAM';
-      const fileSlug = key ? `ringkasan-kehadiran-${key}.pdf` : 'ringkasan-kehadiran-upz-unpam.pdf';
-      const blob = generateSimplePdfBlob(titleLabel, rows.length ? rows : ['-', 'Tidak ada data', '0', '0', '0', '0', '0%'], cols);
+        ? `Laporan Tagihan ${getCampusDisplayLabel(key)}`
+        : 'Laporan Tagihan UPZ UNPAM';
+      const fileSlug = key ? `laporan-tagihan-${key}.pdf` : 'laporan-tagihan-upz-unpam.pdf';
+      const blob = generateSimplePdfBlob(titleLabel, rows.length ? rows : ['-', '-', '-', 'Tidak ada tagihan', '0', 'Rp0', '-'], cols);
       triggerDownloadBlob(blob, fileSlug);
       showToast(`PDF ${titleLabel} diunduh.`);
     }
@@ -4729,7 +6890,8 @@
         .filter(a => (session.role === 'admin' || a.memberId === session.memberId) && (!key || normalizeCampusKey(a.campus) === key))
         .map(a => {
           const m = state.members.find(x => x.id === a.memberId);
-          return `${a.date} | ${getCampusDisplayLabel(a.campus)} | ${m ? m.name : '-'} | ${a.activity} | ${a.status}`;
+          const statusLabel = a.isLate ? `${a.status} (Terlambat)` : a.status;
+          return `${a.date} | ${getCampusDisplayLabel(a.campus)} | ${m ? m.name : '-'} | ${a.activity} | ${statusLabel}`;
         });
       const cols = ['Tanggal', 'Kampus', 'Mahasiswa', 'Kegiatan', 'Status'];
       const titleLabel = key
@@ -4739,21 +6901,6 @@
       const blob = generateSimplePdfBlob(titleLabel, rows.length ? rows : ['- | - | - | Tidak ada data presensi | -'], cols);
       triggerDownloadBlob(blob, fileSlug);
       showToast(`PDF ${titleLabel} diunduh.`);
-    }
-
-    function downloadBillsPdf() {
-      const rows = state.bills
-        .filter(b => session.role === 'admin' || b.memberId === session.memberId)
-        .map(b => {
-          const m = state.members.find(x => x.id === b.memberId) || { name: '-', nim: '-' };
-          const count = Math.max(1, Number(b.count || 1));
-          const total = count * Number(b.amount || 0);
-          return `${m.nim} | ${m.name} | ${b.title} | ${count} | ${formatRupiah(total)} | ${b.status}`;
-        });
-      const cols = ['NIM', 'Mahasiswa', 'Tagihan', 'Qty', 'Total', 'Status'];
-      const blob = generateSimplePdfBlob('Laporan Tagihan UPZ UNPAM', rows.length ? rows : ['-', '-', 'Tidak ada tagihan', '0', 'Rp0', '-'], cols);
-      triggerDownloadBlob(blob, 'laporan-tagihan-upz-unpam.pdf');
-      showToast('PDF Tagihan diunduh.');
     }
 
     function downloadSingleDocPdf(docId) {
