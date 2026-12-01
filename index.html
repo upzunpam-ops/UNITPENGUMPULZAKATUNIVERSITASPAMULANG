@@ -182,10 +182,10 @@
           <button type="button" data-tab="beranda" onclick="switchTab('beranda')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-left transition">
             <span>🏠</span><span>Beranda</span>
           </button>
-          <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-amber-50 text-left transition">
+          <button type="button" id="nav-jadwal" data-tab="jadwal" onclick="switchTab('jadwal')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-amber-50 text-left transition">
             <span>📅</span><span>Jadwal & Kalender</span>
           </button>
-          <button type="button" data-tab="tagihan" onclick="switchTab('tagihan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-amber-50 text-left transition">
+          <button type="button" id="nav-tagihan" data-tab="tagihan" onclick="switchTab('tagihan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-amber-50 text-left transition">
             <span>💳</span><span>Tagihan</span>
           </button>
           <button type="button" id="nav-zakat" data-tab="zakat" onclick="switchTab('zakat')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-amber-50 text-left transition">
@@ -314,7 +314,7 @@
               <div class="glass-card rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between">
                   <h4 class="text-base font-extrabold text-slate-900">Agenda & Jadwal Terdekat</h4>
-                  <button type="button" onclick="switchTab('jadwal')" class="text-xs font-bold text-indigo-700 hover:underline">Lihat Kalender →</button>
+                  <button type="button" id="btn-beranda-lihat-kalender" onclick="switchTab('jadwal')" class="text-xs font-bold text-indigo-700 hover:underline">Lihat Kalender →</button>
                 </div>
                 <div id="beranda-agenda-list" class="space-y-2.5"></div>
               </div>
@@ -322,7 +322,7 @@
               <div class="glass-card rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between">
                   <h4 class="text-base font-extrabold text-slate-900">Ringkasan Tagihan</h4>
-                  <button type="button" onclick="switchTab('tagihan')" class="text-xs font-bold text-teal-700 hover:underline">Detail →</button>
+                  <button type="button" id="btn-beranda-detail-tagihan" onclick="switchTab('tagihan')" class="text-xs font-bold text-teal-700 hover:underline">Detail →</button>
                 </div>
                 <div id="beranda-bill-summary" class="space-y-2.5"></div>
               </div>
@@ -330,74 +330,160 @@
               <div class="glass-card rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between">
                   <h4 class="text-base font-extrabold text-slate-900">Layanan Zakat, Fidyah & Infaq</h4>
-                  <button type="button" onclick="switchTab('zakat')" class="text-xs font-bold text-amber-800 hover:underline">Kelola & Input →</button>
+                  <button type="button" id="btn-beranda-kelola-zakat" onclick="switchTab('zakat')" class="text-xs font-bold text-amber-800 hover:underline">Kelola & Input →</button>
                 </div>
                 <div id="beranda-zakat-summary" class="space-y-2.5"></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Tampilan Lengkap Khusus Pembina (Read-Only di Beranda) -->
+          <div id="pembina-full-dashboard" class="hidden space-y-6 pt-2">
+            <div class="rounded-3xl bg-amber-50/90 border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-800 text-white">Mode Monitoring Pembina</span>
+                <h4 class="text-base sm:text-lg font-extrabold text-stone-900 mt-1">Ringkasan Lengkap Layanan & Aktivitas UPZ UNPAM</h4>
+                <p class="text-xs text-stone-600">Seluruh data penghimpunan dana, kehadiran mahasiswa, tagihan, hafalan, bisyaroh, dan profil pengurus ditampilkan terpadu di Beranda.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadZakatPdf()" class="px-3 py-1.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold transition">⬇ PDF Zakat & Infaq</button>
+                <button type="button" onclick="downloadAttendanceSummaryPdf()" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">⬇ PDF Kehadiran</button>
+                <button type="button" onclick="downloadBillsPdf()" class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">⬇ PDF Tagihan</button>
+              </div>
+            </div>
+
+            <!-- 1. Rekap Zakat, Fidyah & Infaq -->
+            <div class="glass-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-extrabold text-stone-900">🕌 Rekap & Riwayat Zakat, Fidyah & Infaq (Semua Kampus)</h4>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Tampilan Monitoring</span>
+              </div>
+              <div id="pembina-zakat-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+              <div id="pembina-zakat-table" class="overflow-x-auto"></div>
+            </div>
+
+            <!-- 2. Rekap Kehadiran Kampus Pusat & Serang -->
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+              <h4 class="text-base font-extrabold text-stone-900">📊 Rekapitulasi Kehadiran Mahasiswa (Kampus Pusat & Serang)</h4>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/20 p-3.5 space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">🏛️ Kampus 1 — Pamulang Pusat</div>
+                  <div id="pembina-att-pusat-table" class="overflow-x-auto bg-white rounded-xl border border-slate-200"></div>
+                </div>
+                <div class="rounded-2xl border border-teal-200/80 bg-teal-50/20 p-3.5 space-y-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🏫 Kampus 2 — Pamulang Serang</div>
+                  <div id="pembina-att-serang-table" class="overflow-x-auto bg-white rounded-xl border border-slate-200"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Ringkasan Tagihan & Bisyaroh -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="glass-card rounded-3xl p-5 space-y-3">
+                <h4 class="text-base font-extrabold text-stone-900">💳 Status Tagihan Mahasiswa</h4>
+                <div id="pembina-bills-table" class="overflow-x-auto"></div>
+              </div>
+              <div class="glass-card rounded-3xl p-5 space-y-3">
+                <h4 class="text-base font-extrabold text-stone-900">💰 Rekap Bisyaroh (Jum'at Berkah & Kelompok 10%)</h4>
+                <div id="pembina-bisyaroh-summary" class="space-y-3"></div>
+              </div>
+            </div>
+
+            <!-- 4. Setoran Hafalan & Data Mahasiswa -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="glass-card rounded-3xl p-5 space-y-3">
+                <h4 class="text-base font-extrabold text-stone-900">📖 Setoran Hafalan Al-Qur'an</h4>
+                <div id="pembina-hafalan-table" class="overflow-x-auto"></div>
+              </div>
+              <div class="glass-card rounded-3xl p-5 space-y-3">
+                <h4 class="text-base font-extrabold text-stone-900">🎓 Daftar Mahasiswa & Pengurus Aktif</h4>
+                <div id="pembina-members-table" class="overflow-x-auto"></div>
+              </div>
+            </div>
+
+            <!-- 5. Struktural, Visi & Misi UPZ -->
+            <div class="glass-card rounded-3xl p-5 space-y-3">
+              <h4 class="text-base font-extrabold text-stone-900">🏛️ Profil Organisasi, Visi Misi & Struktural UPZ UNPAM</h4>
+              <div id="pembina-org-summary" class="space-y-3"></div>
+            </div>
+
+            <!-- 6. Arsip & Dokumen Resmi (Read-Only untuk Pembina) -->
+            <div class="glass-card rounded-3xl p-5 space-y-3">
+              <h4 class="text-base font-extrabold text-stone-900">📁 Arsip & Dokumen Resmi UPZ UNPAM</h4>
+              <div id="pembina-docs-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
           </div>
         </section>
 
         <!-- JADWAL & KALENDER -->
         <section id="panel-jadwal" class="hidden space-y-5">
+          <div id="admin-marker-box" class="hidden glass-card rounded-3xl p-5 space-y-3">
+            <div>
+              <h4 class="text-base font-extrabold text-slate-900">Tambah Jadwal Kegiatan / Tanda Tanggal Kalender</h4>
+              <p class="text-xs text-slate-500">Agenda aktif otomatis muncul pada pilihan kegiatan di formulir Presensi.</p>
+            </div>
+            <form id="marker-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Kegiatan</label>
+                <input type="date" id="marker-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Wilayah Kampus</label>
+                <select id="marker-campus" onchange="populateMarkerOfficersOptions()" class="w-full rounded-xl border border-slate-200 bg-indigo-50/40 px-3 py-2 text-sm font-semibold text-indigo-900">
+                  <option value="pusat">Kampus 1 (Pamulang Pusat)</option>
+                  <option value="serang">Kampus 2 (Pamulang Serang)</option>
+                  <option value="all">Semua Kampus</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori / Jenis</label>
+                <select id="marker-type" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold">
+                  <option value="Kegiatan">Kegiatan UPZ</option>
+                  <option value="Rapat">Rapat Koordinasi</option>
+                  <option value="Jum'at Berkah">Jum'at Berkah</option>
+                  <option value="Hari Besar">Hari Besar Islam</option>
+                  <option value="Libur">Hari Libur</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Kegiatan / Agenda</label>
+                <input type="text" id="marker-label" required placeholder="Contoh: Layanan Zakat Stand Pusat" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan / Lokasi Stand (Opsional)</label>
+                <input type="text" id="marker-notes" placeholder="Contoh: Gedung A Lantai 1 / Pukul 08.00 - 15.00 WIB" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-800">👥 Pilih Petugas Bertugas (<span id="marker-officers-count">0 dipilih</span>)</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="toggleSelectAllMarkerOfficers(true)" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Pilih Semua</button>
+                    <button type="button" onclick="toggleSelectAllMarkerOfficers(false)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-bold">Reset</button>
+                  </div>
+                </div>
+                <div id="marker-officers-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-1"></div>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+                <button type="submit" class="rounded-xl theme-btn-grad hover:opacity-95 text-white text-xs font-bold py-2.5 px-5 transition">
+                  + Simpan Jadwal & Tanda Tanggal
+                </button>
+              </div>
+            </form>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 glass-card rounded-3xl p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h4 id="cal-month-title" class="text-base font-extrabold text-slate-900">Kalender Kegiatan</h4>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="changeCalMonth(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">←</button>
-                  <button type="button" onclick="changeCalMonth(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">→</button>
-                </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">← Sebelumnya</button>
+                <h4 id="calendar-month-title" class="text-base font-extrabold text-slate-900">Kalender</h4>
+                <button type="button" onclick="changeCalendarMonth(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Berikutnya →</button>
               </div>
-              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500">
-                <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
-              </div>
-              <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+              <div id="calendar-grid-wrap"></div>
             </div>
 
-            <div class="lg:col-span-5 space-y-5">
-              <div id="admin-marker-box" class="hidden glass-card rounded-3xl p-5 space-y-3">
-                <h4 class="text-base font-extrabold text-slate-900">Tambah Tanda Tanggal & Jadwal Petugas</h4>
-                <form id="marker-form" class="space-y-3">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="date" id="marker-date" required class="rounded-xl border border-slate-200 px-3 py-2 text-xs" />
-                    <select id="marker-campus" onchange="populateMarkerOfficersOptions()" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold">
-                      <option value="pusat">Kampus 1 (Pamulang Pusat)</option>
-                      <option value="serang">Kampus 2 (Pamulang Serang)</option>
-                      <option value="all">Semua Kampus</option>
-                    </select>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <select id="marker-type" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold">
-                      <option value="Kegiatan">Kegiatan UPZ</option>
-                      <option value="Hari Besar">Hari Besar Islam / Nasional</option>
-                      <option value="Libur">Libur</option>
-                    </select>
-                    <input type="text" id="marker-label" required placeholder="Nama Kegiatan / Agenda" class="rounded-xl border border-slate-200 px-3 py-2 text-xs" />
-                  </div>
-                  <input type="text" id="marker-notes" placeholder="Catatan lokasi / waktu kegiatan (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
-
-                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-extrabold text-slate-700">Pilih Mahasiswa / Petugas (<span id="marker-officers-count">0 dipilih</span>)</span>
-                      <div class="flex gap-1.5">
-                        <button type="button" onclick="toggleSelectAllMarkerOfficers(true)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Semua</button>
-                        <button type="button" onclick="toggleSelectAllMarkerOfficers(false)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Reset</button>
-                      </div>
-                    </div>
-                    <div id="marker-officers-list" class="grid grid-cols-1 gap-1.5 max-h-36 overflow-y-auto"></div>
-                  </div>
-
-                  <button type="submit" class="w-full rounded-xl theme-btn-grad text-white text-xs font-bold py-2.5 px-4 transition">
-                    + Simpan ke Kalender
-                  </button>
-                </form>
-              </div>
-
-              <div class="glass-card rounded-3xl p-5 space-y-3">
-                <h4 class="text-base font-extrabold text-slate-900">Daftar Agenda & Jadwal</h4>
-                <div id="markers-and-schedules-list" class="space-y-2.5"></div>
-              </div>
+            <div class="lg:col-span-5 glass-card rounded-3xl p-5 space-y-3">
+              <h4 class="text-base font-extrabold text-slate-900">Daftar Agenda & Jadwal Kegiatan</h4>
+              <div id="markers-and-schedules-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
             </div>
           </div>
         </section>
@@ -3357,7 +3443,7 @@
       }
     }
 
-    function applyRoleVisibility() {
+        function applyRoleVisibility() {
       const isAdmin = session.role === 'admin';
       const isBph = session.role === 'bph';
       const isPembina = session.role === 'pembina';
@@ -3365,6 +3451,30 @@
       const nameText = document.getElementById('session-name-text');
       const navRekap = document.getElementById('nav-rekap');
       const navSetelan = document.getElementById('nav-setelan');
+
+      const memberMenuIds = [
+        'nav-jadwal',
+        'nav-tagihan',
+        'nav-zakat',
+        'nav-presensi',
+        'nav-dokumen',
+        'nav-mahasiswa',
+        'nav-struktural',
+        'nav-hafalan',
+        'nav-bisyaroh',
+        'nav-bisyaroh-kelompok',
+        'nav-profil'
+      ];
+
+      memberMenuIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', isPembina);
+      });
+
+      document.getElementById('btn-beranda-lihat-kalender')?.classList.toggle('hidden', isPembina);
+      document.getElementById('btn-beranda-detail-tagihan')?.classList.toggle('hidden', isPembina);
+      document.getElementById('btn-beranda-kelola-zakat')?.classList.toggle('hidden', isPembina);
+      document.getElementById('pembina-full-dashboard')?.classList.toggle('hidden', !isPembina);
 
       if (isAdmin) {
         roleText.textContent = 'Mode Admin';
@@ -3388,9 +3498,9 @@
         document.getElementById('user-attendance-box').classList.add('hidden');
       } else if (isPembina) {
         const mem = state.members.find(m => m.id === session.memberId);
-        roleText.textContent = 'Mode Pembina • Semua Kampus';
+        roleText.textContent = 'Mode Pembina • Lihat Saja';
         nameText.textContent = mem ? mem.name : (session.displayName || 'Pembina UPZ UNPAM');
-        navRekap.classList.remove('hidden');
+        navRekap.classList.add('hidden');
         navSetelan.classList.add('hidden');
         document.getElementById('admin-marker-box')?.classList.add('hidden');
         document.getElementById('admin-bill-creator').classList.add('hidden');
@@ -3412,7 +3522,7 @@
         const activeCampus = normalizeCampusKey(mem?.campus || session.campus);
         session.campus = activeCampus;
         const campusShort = activeCampus === 'serang' ? 'Kampus 2 (Serang)' : 'Kampus 1 (Pusat)';
-        roleText.textContent = `${isBph ? 'Mode BPH' : 'Mode User'} • ${campusShort}`;
+        roleText.textContent = `${isBph ? 'Mode BPH' : 'Mode User • Lihat Saja'} • ${campusShort}`;
         nameText.textContent = mem ? mem.name : (session.displayName || 'Mahasiswa UPZ');
         navRekap.classList.add('hidden');
         navSetelan.classList.add('hidden');
@@ -3440,8 +3550,9 @@
     }
 
     function switchTab(tabName) {
+      if (session.role === 'pembina') tabName = 'beranda';
       if (tabName === 'setelan' && session.role !== 'admin') tabName = 'beranda';
-      if (tabName === 'rekap' && session.role !== 'admin' && session.role !== 'pembina') tabName = 'beranda';
+      if (tabName === 'rekap' && session.role !== 'admin') tabName = 'beranda';
 
       currentTab = tabName;
       document.querySelectorAll('#nav-menu .nav-item').forEach(btn => {
@@ -3741,106 +3852,275 @@
       if (berandaZakatEl) {
         berandaZakatEl.innerHTML = `
           <div class="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-3.5">
-            <div class="text-xs font-semibold text-amber-900">${(session.role === 'admin' || session.role === 'bph') ? 'Total Penghimpunan Zakat, Fidyah & Infaq' : 'Total Setoran Zakat, Fidyah & Infaq'}</div>
+            <div class="text-xs font-semibold text-amber-900">${(session.role === 'admin' || session.role === 'bph' || session.role === 'pembina') ? 'Total Penghimpunan Zakat, Fidyah & Infaq' : 'Total Setoran Zakat, Fidyah & Infaq'}</div>
             <div class="text-xl font-extrabold text-stone-950 mt-0.5">${formatRupiah(totalZakatVal)}</div>
-            <div class="text-[11px] text-amber-800 mt-1">${relevantZakat.length} transaksi tercatat • Input BPH & Admin</div>
+            <div class="text-[11px] text-amber-800 mt-1">${relevantZakat.length} transaksi tercatat</div>
           </div>
         `;
       }
+
+      if (session.role === 'pembina') {
+        renderPembinaBerandaOverview();
+      }
     }
 
-    function changeCalMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) {
-        calMonth = 11;
-        calYear -= 1;
-      } else if (calMonth > 11) {
-        calMonth = 0;
-        calYear += 1;
+    function renderPembinaBerandaOverview() {
+      const wrap = document.getElementById('pembina-full-dashboard');
+      if (!wrap) return;
+      wrap.classList.remove('hidden');
+
+      // 1. Zakat, Fidyah & Infaq
+      const zRecords = Array.isArray(state.zakatRecords) ? state.zakatRecords : [];
+      const totalAllZ = zRecords.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalZakat = zRecords.filter(r => getZakatCategoryBucket(r) === 'Zakat').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalFidyah = zRecords.filter(r => getZakatCategoryBucket(r) === 'Fidyah').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalInfaq = zRecords.filter(r => getZakatCategoryBucket(r) === 'Infaq').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      const zCardsEl = document.getElementById('pembina-zakat-cards');
+      if (zCardsEl) {
+        zCardsEl.innerHTML = `
+          <div class="rounded-2xl bg-stone-900 text-white p-3.5">
+            <div class="text-xs font-semibold text-amber-200">Total Keseluruhan</div>
+            <div class="text-lg font-extrabold mt-0.5">${formatRupiah(totalAllZ)}</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+            <div class="text-xs font-semibold text-amber-900">🕌 Total Zakat</div>
+            <div class="text-lg font-extrabold text-stone-950 mt-0.5">${formatRupiah(totalZakat)}</div>
+          </div>
+          <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3.5">
+            <div class="text-xs font-semibold text-teal-800">🌾 Total Fidyah</div>
+            <div class="text-lg font-extrabold text-teal-950 mt-0.5">${formatRupiah(totalFidyah)}</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+            <div class="text-xs font-semibold text-emerald-800">🤲 Total Infaq / Sedekah</div>
+            <div class="text-lg font-extrabold text-emerald-950 mt-0.5">${formatRupiah(totalInfaq)}</div>
+          </div>
+        `;
       }
-      renderCalendar();
-    }
 
-    function renderCalendar() {
-      const titleEl = document.getElementById('cal-month-title');
-      const gridEl = document.getElementById('cal-days-grid');
-      if (!titleEl || !gridEl) return;
-
-      const monthNames = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-      ];
-      titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
-
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const todayStr = new Date().toISOString().slice(0, 10);
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-14 rounded-xl bg-slate-50/50"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const mm = String(calMonth + 1).padStart(2, '0');
-        const dd = String(d).padStart(2, '0');
-        const dateStr = `${calYear}-${mm}-${dd}`;
-        const dayMarkers = state.markers.filter(m => m.date === dateStr);
-        const isToday = dateStr === todayStr;
-
-        html += `
-          <div class="min-h-[3.6rem] rounded-xl border p-1.5 flex flex-col justify-between ${
-            isToday ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200/80 bg-white'
-          }">
-            <div class="text-[11px] font-extrabold ${isToday ? 'text-indigo-800' : 'text-slate-700'}">${d}</div>
-            <div class="space-y-0.5 overflow-hidden">
-              ${dayMarkers.slice(0, 2).map(m => `
-                <div class="text-[9px] font-bold px-1 py-0.5 rounded truncate ${
-                  m.type === 'Libur' || m.type === 'Hari Besar' ? 'bg-rose-100 text-rose-800' : 'bg-teal-100 text-teal-800'
-                }">${escapeHtml(m.label)}</div>
+      const zTableEl = document.getElementById('pembina-zakat-table');
+      if (zTableEl) {
+        zTableEl.innerHTML = zRecords.length ? `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-amber-200 bg-amber-50/70 text-stone-700 uppercase">
+                <th class="py-2 px-3">Tanggal</th>
+                <th class="py-2 px-3">Kategori</th>
+                <th class="py-2 px-3">Muzakki / Donatur</th>
+                <th class="py-2 px-3">Jenis</th>
+                <th class="py-2 px-3">Kampus</th>
+                <th class="py-2 px-3 text-right">Nominal</th>
+                <th class="py-2 px-3">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-100">
+              ${zRecords.slice(0, 12).map(r => `
+                <tr>
+                  <td class="py-2 px-3 font-semibold">${escapeHtml(r.date)}</td>
+                  <td class="py-2 px-3 font-bold text-amber-900">${escapeHtml(getZakatCategoryBucket(r))}</td>
+                  <td class="py-2 px-3 font-bold text-stone-900">${escapeHtml(r.muzakki)}</td>
+                  <td class="py-2 px-3">${escapeHtml(r.type)}</td>
+                  <td class="py-2 px-3">${escapeHtml(getCampusDisplayLabel(r.campus))}</td>
+                  <td class="py-2 px-3 text-right font-extrabold">${formatRupiah(r.amount)}</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">${escapeHtml(r.status || 'Terverifikasi')}</span></td>
+                </tr>
               `).join('')}
+            </tbody>
+          </table>
+        ` : `<p class="text-xs text-stone-500">Belum ada data Zakat, Fidyah & Infaq.</p>`;
+      }
+
+      // 2. Kehadiran Pusat & Serang
+      ['pusat', 'serang'].forEach(cKey => {
+        const targetEl = document.getElementById(`pembina-att-${cKey}-table`);
+        if (!targetEl) return;
+        const cLogs = state.attendance.filter(a => normalizeCampusKey(a.campus) === cKey);
+        const cMembers = state.members.filter(m => normalizeCampusKey(m.campus) === cKey || cLogs.some(l => l.memberId === m.id));
+        targetEl.innerHTML = cMembers.length ? `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                <th class="py-2 px-2.5">Nama</th>
+                <th class="py-2 px-2.5 text-center">Hadir</th>
+                <th class="py-2 px-2.5 text-center">Izin/Sakit</th>
+                <th class="py-2 px-2.5 text-center">Alpa</th>
+                <th class="py-2 px-2.5 text-right">%</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${cMembers.map(m => {
+                const logs = cLogs.filter(a => a.memberId === m.id);
+                const cH = logs.filter(a => a.status === 'Hadir').length;
+                const cIS = logs.filter(a => a.status === 'Izin' || a.status === 'Sakit').length;
+                const cA = logs.filter(a => a.status === 'Alpa').length;
+                const pct = logs.length ? Math.round((cH / logs.length) * 100) : 0;
+                return `
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold text-slate-900">${escapeHtml(m.name)}</td>
+                    <td class="py-2 px-2.5 text-center font-bold text-emerald-700">${cH}</td>
+                    <td class="py-2 px-2.5 text-center font-bold text-amber-700">${cIS}</td>
+                    <td class="py-2 px-2.5 text-center font-bold text-rose-700">${cA}</td>
+                    <td class="py-2 px-2.5 text-right font-extrabold">${pct}%</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        ` : `<p class="p-3 text-xs text-slate-500">Belum ada data presensi.</p>`;
+      });
+
+      // 3. Tagihan & Bisyaroh
+      const pBillsEl = document.getElementById('pembina-bills-table');
+      if (pBillsEl) {
+        pBillsEl.innerHTML = state.bills.length ? `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                <th class="py-2 px-2.5">Mahasiswa</th>
+                <th class="py-2 px-2.5">Jenis Tagihan</th>
+                <th class="py-2 px-2.5 text-right">Total</th>
+                <th class="py-2 px-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.bills.slice(0, 10).map(b => {
+                const m = state.members.find(x => x.id === b.memberId);
+                const tot = (Number(b.count) || 1) * (Number(b.amount) || 0);
+                return `
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold">${escapeHtml(m ? m.name : 'Mahasiswa')}</td>
+                    <td class="py-2 px-2.5">${escapeHtml(b.title)}</td>
+                    <td class="py-2 px-2.5 text-right font-extrabold">${formatRupiah(tot)}</td>
+                    <td class="py-2 px-2.5">
+                      <span class="px-2 py-0.5 rounded-full font-bold ${b.status === 'Lunas' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${escapeHtml(b.status)}</span>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        ` : `<p class="text-xs text-slate-500">Belum ada data tagihan.</p>`;
+      }
+
+      const pBisEl = document.getElementById('pembina-bisyaroh-summary');
+      if (pBisEl) {
+        const jbList = Array.isArray(state.bisyaroh) ? state.bisyaroh : [];
+        const kelList = Array.isArray(state.bisyarohKelompok) ? state.bisyarohKelompok : [];
+        const totalJb = jbList.reduce((s, r) => s + calculateBisyarohNet(r.sessions, r.rate, r.deduction), 0);
+        const totalKel = kelList.reduce((s, g) => s + calculateBisyarohKelompokShare(g.grossTotal, (g.memberIds || []).length).tenPercentPool, 0);
+        pBisEl.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3">
+              <div class="text-[11px] font-semibold text-indigo-800">Total Bisyaroh Jum'at Berkah</div>
+              <div class="text-base font-extrabold text-indigo-950 mt-0.5">${formatRupiah(totalJb)}</div>
+              <div class="text-[11px] text-indigo-700 mt-0.5">${jbList.length} catatan penyaluran</div>
+            </div>
+            <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3">
+              <div class="text-[11px] font-semibold text-teal-800">Total Bisyaroh Kelompok (10%)</div>
+              <div class="text-base font-extrabold text-teal-950 mt-0.5">${formatRupiah(totalKel)}</div>
+              <div class="text-[11px] text-teal-700 mt-0.5">${kelList.length} kelompok tercatat</div>
             </div>
           </div>
         `;
       }
-      gridEl.innerHTML = html;
-    }
 
-    /* ==================== MENU ZAKAT, FIDYAH & INFAQ (INPUT KHUSUS BPH & ADMIN) ==================== */
-    function canManageZakat() {
-      return session.role === 'admin' || session.role === 'bph';
-    }
+      // 4. Hafalan & Data Mahasiswa
+      const pHafEl = document.getElementById('pembina-hafalan-table');
+      if (pHafEl) {
+        const hList = Array.isArray(state.hafalan) ? state.hafalan : [];
+        pHafEl.innerHTML = hList.length ? `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                <th class="py-2 px-2.5">Mahasiswa</th>
+                <th class="py-2 px-2.5">Surah / Juz</th>
+                <th class="py-2 px-2.5">Predikat</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${hList.slice(0, 8).map(h => {
+                const m = state.members.find(x => x.id === h.memberId);
+                return `
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold">${escapeHtml(m ? m.name : 'Mahasiswa')}</td>
+                    <td class="py-2 px-2.5">${escapeHtml(h.surah)}</td>
+                    <td class="py-2 px-2.5 font-semibold text-emerald-700">${escapeHtml(h.grade)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        ` : `<p class="text-xs text-slate-500">Belum ada setoran hafalan.</p>`;
+      }
 
-    function getZakatCategoryBucket(record) {
-      const cat = String(record?.category || '').toLowerCase();
-      const typ = String(record?.type || '').toLowerCase();
-      if (cat === 'fidyah' || typ.includes('fidyah')) return 'Fidyah';
-      if (cat === 'infaq' || typ.includes('infaq') || typ.includes('sedekah') || typ.includes('wakaf')) return 'Infaq';
-      return 'Zakat';
-    }
+      const pMemEl = document.getElementById('pembina-members-table');
+      if (pMemEl) {
+        pMemEl.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase">
+                <th class="py-2 px-2.5">Nama</th>
+                <th class="py-2 px-2.5">NIM / Prodi</th>
+                <th class="py-2 px-2.5">Kampus & Role</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.members.map(m => `
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-slate-900">${escapeHtml(m.name)}</td>
+                  <td class="py-2 px-2.5 text-slate-600">${escapeHtml(m.nim)} • ${escapeHtml(m.prodi)}</td>
+                  <td class="py-2 px-2.5 font-semibold text-indigo-800">${escapeHtml(getCampusDisplayLabel(m.campus))} (${escapeHtml((m.role || 'user').toUpperCase())})</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
 
-    function onZakatMainCategoryChange() {
-      const catSel = document.getElementById('zakat-category-main');
-      const typeSel = document.getElementById('zakat-type');
-      if (!catSel || !typeSel) return;
-      const val = catSel.value;
-      if (val === 'Zakat') {
-        typeSel.innerHTML = `
-          <option value="Zakat Penghasilan">Zakat Penghasilan (Profesi)</option>
-          <option value="Zakat Maal">Zakat Maal (Harta)</option>
-          <option value="Zakat Fitrah">Zakat Fitrah</option>
+      // 5. Profil Organisasi & Struktural
+      const pOrgEl = document.getElementById('pembina-org-summary');
+      if (pOrgEl) {
+        const org = state.organizationProfile || DEFAULT_STATE.organizationProfile;
+        const structList = Array.isArray(org.struktural) ? org.struktural : [];
+        pOrgEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-3.5">
+              <div class="font-extrabold text-amber-900 uppercase">Moto & Jargon</div>
+              <p class="mt-1 font-semibold text-stone-800 italic">"${escapeHtml(org.moto || '-')}"</p>
+              <p class="mt-1 font-extrabold text-teal-800">${escapeHtml(org.jargon || '-')}</p>
+            </div>
+            <div class="rounded-2xl bg-indigo-50/60 border border-indigo-200 p-3.5">
+              <div class="font-extrabold text-indigo-900 uppercase">Visi UPZ UNPAM</div>
+              <p class="mt-1 text-stone-800">${escapeHtml(org.visi || '-')}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+            ${structList.map(s => `
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-[11px] font-extrabold text-indigo-800">${escapeHtml(s.jabatan)}</div>
+                <div class="text-xs font-bold text-slate-900 mt-0.5">${escapeHtml(s.nama)}</div>
+                ${s.bidang ? `<div class="text-[11px] text-slate-500">${escapeHtml(s.bidang)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
         `;
-      } else if (val === 'Fidyah') {
-        typeSel.innerHTML = `
-          <option value="Fidyah Puasa">Fidyah Puasa</option>
-          <option value="Fidyah Lainnya">Fidyah Lainnya</option>
-        `;
-      } else {
-        typeSel.innerHTML = `
-          <option value="Infaq / Sedekah">Infaq / Sedekah</option>
-          <option value="Infaq Jum'at Berkah">Infaq Jum'at Berkah</option>
-          <option value="Wakaf Tunai">Wakaf Tunai</option>
-        `;
+      }
+
+      // 6. Arsip & Dokumen Resmi (Read-Only untuk Pembina)
+      const pDocsEl = document.getElementById('pembina-docs-list');
+      if (pDocsEl) {
+        pDocsEl.innerHTML = state.documents.length ? state.documents.map(d => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(d.category)}</span>
+              <h5 class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(d.title)}</h5>
+              <p class="text-[11px] text-slate-500 mt-0.5">Tanggal: ${escapeHtml(d.date)}</p>
+            </div>
+            <button type="button" onclick="downloadSingleDocPdf('${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition shrink-0">
+              ⬇ Unduh
+            </button>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-500">Belum ada dokumen arsip.</p>`;
       }
     }
 
@@ -3968,6 +4248,43 @@
       if (tabPusat) tabPusat.className = zakatCampusFilter === 'pusat' ? activeBtn : idleBtn;
       if (tabSerang) tabSerang.className = zakatCampusFilter === 'serang' ? activeBtn : idleBtn;
       renderZakat();
+    }
+
+    function canManageZakat() {
+      return session.role === 'admin' || session.role === 'bph';
+    }
+
+    function getZakatCategoryBucket(record) {
+      const cat = String(record?.category || '').trim();
+      if (cat === 'Fidyah' || cat === 'Infaq' || cat === 'Zakat') return cat;
+      const t = String(record?.type || '').toLowerCase();
+      if (t.includes('fidyah')) return 'Fidyah';
+      if (t.includes('infaq') || t.includes('sedekah')) return 'Infaq';
+      return 'Zakat';
+    }
+
+    function onZakatMainCategoryChange() {
+      const cat = document.getElementById('zakat-category-main')?.value || 'Zakat';
+      const typeSel = document.getElementById('zakat-type');
+      if (!typeSel) return;
+      if (cat === 'Fidyah') {
+        typeSel.innerHTML = `
+          <option value="Fidyah Puasa">Fidyah Puasa (Uang Tunai)</option>
+          <option value="Fidyah Paket Makanan">Fidyah Paket Makanan Siap Saji</option>
+        `;
+      } else if (cat === 'Infaq') {
+        typeSel.innerHTML = `
+          <option value="Infaq / Sedekah Umum">Infaq / Sedekah Umum</option>
+          <option value="Infaq Jum'at Berkah">Infaq Jum'at Berkah</option>
+          <option value="Sedekah Pendidikan / Beasiswa">Sedekah Pendidikan / Beasiswa</option>
+        `;
+      } else {
+        typeSel.innerHTML = `
+          <option value="Zakat Penghasilan">Zakat Penghasilan (Profesi)</option>
+          <option value="Zakat Maal">Zakat Maal (Harta)</option>
+          <option value="Zakat Fitrah">Zakat Fitrah</option>
+        `;
+      }
     }
 
     function renderZakat() {
@@ -4268,6 +4585,76 @@
       if (!countEl || !container) return;
       const total = container.querySelectorAll('input[name="marker-officer"]:checked').length;
       countEl.textContent = `${total} dipilih`;
+    }
+
+    function changeCalendarMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const titleEl = document.getElementById('calendar-month-title');
+      const gridWrap = document.getElementById('calendar-grid-wrap');
+      if (!gridWrap) return;
+
+      const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      if (titleEl) {
+        titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+      }
+
+      const activeCampus = session.role === 'admin' ? null : normalizeCampusKey(session.campus);
+      const visibleMarkers = (state.markers || []).filter(
+        m => !activeCampus || !m.campus || m.campus === 'all' || normalizeCampusKey(m.campus) === activeCampus
+      );
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const dayHeaders = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+      let cellsHtml = dayHeaders
+        .map(d => `<div class="text-center text-[11px] font-extrabold text-slate-500 py-1.5">${d}</div>`)
+        .join('');
+
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="min-h-[68px] rounded-xl bg-slate-50/40"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(calMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const dateStr = `${calYear}-${mm}-${dd}`;
+        const dayMarkers = visibleMarkers.filter(m => m.date === dateStr);
+        const daySchedules = (state.schedules || []).filter(s => s.date === dateStr);
+        const isToday = dateStr === todayStr;
+
+        const badges = [
+          ...dayMarkers.map(m => `<div class="truncate text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900" title="${escapeHtml(m.label)}">${escapeHtml(m.label)}</div>`),
+          ...daySchedules.map(s => `<div class="truncate text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-900" title="${escapeHtml(s.title)}">${escapeHtml(s.title)}</div>`)
+        ].slice(0, 2).join('');
+
+        cellsHtml += `
+          <div class="min-h-[68px] rounded-xl border ${isToday ? 'border-amber-500 bg-amber-50/70' : 'border-slate-200/80 bg-white'} p-1.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold ${isToday ? 'text-amber-900' : 'text-slate-700'}">${day}</span>
+              ${isToday ? '<span class="text-[9px] font-bold px-1 rounded bg-amber-600 text-white">Hari Ini</span>' : ''}
+            </div>
+            <div class="space-y-0.5 overflow-hidden">${badges}</div>
+          </div>
+        `;
+      }
+
+      gridWrap.innerHTML = `<div class="grid grid-cols-7 gap-1.5">${cellsHtml}</div>`;
     }
 
     function renderMarkersAndSchedules() {
